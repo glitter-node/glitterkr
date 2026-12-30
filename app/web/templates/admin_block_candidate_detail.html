@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}{{ "Block Candidate Detail · glitter"|gkr_document_t }}{% endblock %}
+{% block meta_description %}{{ "Block candidate evidence view for admin review."|gkr_document_t }}{% endblock %}
+{% block canonical_url %}https://glitter.kr/admin/audit/block-candidates/{{ candidate.id }}{% endblock %}
+{% block og_title %}{{ "Block Candidate Detail · glitter"|gkr_document_t }}{% endblock %}
+{% block og_description %}{{ "Evidence timeline for a suspicious IP block candidate."|gkr_document_t }}{% endblock %}
+{% block og_url %}https://glitter.kr/admin/audit/block-candidates/{{ candidate.id }}{% endblock %}
+{% block twitter_title %}{{ "Block Candidate Detail · glitter"|gkr_document_t }}{% endblock %}
+{% block twitter_description %}{{ "Evidence timeline for operational block decisions."|gkr_document_t }}{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/glitter_admin.css?v=2">
+<link rel="stylesheet" href="/static/css/admin_block_candidates.css">
+{% endblock %}
+{% block content %}{% set admin_status_labels = {"open": "Open"|gkr_document_t, "approved": "Approved"|gkr_document_t, "rejected": "Rejected"|gkr_document_t, "expired": "Expired"|gkr_document_t} %}
+<div class="admin-shell">
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar-brand">
+      <div class="admin-sidebar-logo">💎</div>
+      <div class="admin-sidebar-title">{{ "glitter console"|gkr_document_t }}</div>
+    </div>
+    <nav class="admin-sidebar-nav">
+      <a href="/admin/console/users" class="admin-nav-item"><span class="admin-nav-label">{{ "Users"|gkr_document_t }}</span></a>
+      <a href="/admin/audit" class="admin-nav-item"><span class="admin-nav-label">{{ "Audit Log"|gkr_document_t }}</span></a>
+      <a href="/admin/audit/digest" class="admin-nav-item"><span class="admin-nav-label">{{ "Audit Digest"|gkr_document_t }}</span></a>
+      <a href="/admin/audit/block-candidates" class="admin-nav-item admin-nav-item-active"><span class="admin-nav-label">{{ "Block Candidates"|gkr_document_t }}</span></a>
+      <a href="/admin/console/presence" class="admin-nav-item"><span class="admin-nav-label">{{ "Presence"|gkr_document_t }}</span></a>
+      <a href="/admin/console/guest-requests" class="admin-nav-item"><span class="admin-nav-label">{{ "Guest Requests"|gkr_document_t }}</span></a>
+    </nav>
+    <div class="admin-sidebar-footer">
+      <div id="admin-current-email" class="admin-current-email"></div>
+      <button id="admin-logout" type="button" class="admin-button ghost small">{{ "Logout"|gkr_document_t }}</button>
+    </div>
+  </aside>
+  <main class="admin-main">
+    <header class="admin-main-header">
+      <div>
+        <h1 class="admin-main-title">{{ "Block Candidate Detail"|gkr_document_t }}</h1>
+        <p class="admin-main-subtitle">{{ "Evidence from digest buckets"|gkr_document_t }}</p>
+      </div>
+      <div class="admin-header-actions">
+        <a href="/admin/audit/block-candidates?status=open" class="admin-button ghost">{{ "Back"|gkr_document_t }}</a>
+      </div>
+    </header>
+    <section class="admin-table-wrap block-candidate-summary-wrap">
+      <div class="block-candidate-summary-grid">
+        <div><span class="admin-label">IP</span><div class="text-mono">{{ candidate.ip_key }}</div></div>
+        <div><span class="admin-label">{{ "Status"|gkr_document_t }}</span><div><span class="block-candidate-status status-{{ candidate.status }}">{{ admin_status_labels.get(candidate.status, candidate.status) }}</span></div></div>
+        <div><span class="admin-label">{{ "Score"|gkr_document_t }}</span><div>{{ candidate.score }}</div></div>
+        <div><span class="admin-label">{{ "Hits"|gkr_document_t }}</span><div>{{ candidate.hit_count }}</div></div>
+        <div><span class="admin-label">{{ "Window"|gkr_document_t }}</span><div>{{ '10m' if candidate.window_seconds == 600 else '60m' if candidate.window_seconds == 3600 else candidate.window_seconds }}</div></div>
+        <div><span class="admin-label">{{ "Last Seen"|gkr_document_t }}</span><div>{{ candidate.last_seen_at.strftime("%Y-%m-%d %H:%M:%S") if candidate.last_seen_at else "" }}</div></div>
+      </div>
+    </section>
+    <section class="admin-table-wrap">
+      <h2 class="section-title block-candidate-evidence-title">{{ "Evidence Timeline (Last 60 Minutes)"|gkr_document_t }}</h2>
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>{{ "Bucket Start"|gkr_document_t }}</th>
+            <th>{{ "Event Type"|gkr_document_t }}</th>
+            <th>{{ "Total"|gkr_document_t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in evidence_rows %}
+          <tr>
+            <td>{{ row.bucket_start.strftime("%Y-%m-%d %H:%M:%S") if row.bucket_start else "" }}</td>
+            <td>{{ row.event_type }}</td>
+            <td>{{ row.total }}</td>
+          </tr>
+          {% endfor %}
+          {% if evidence_rows|length == 0 %}
+          <tr>
+            <td colspan="3">{{ "No evidence rows found"|gkr_document_t }}</td>
+          </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+{% include "partials/admin_locale.html" %}<script src="{{ request.url_for('static', path='js/admin_shell.min.js') }}"></script>
+<script src="{{ request.url_for('static', path='js/admin_block_candidates.js') }}?v=2"></script>
+{% endblock %}

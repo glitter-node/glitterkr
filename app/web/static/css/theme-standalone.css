@@ -1,0 +1,12 @@
+html[data-theme="dark"] body {
+  background: var(--surface-main-bg);
+  color: var(--text-strong);
+}
+
+html[data-theme="dark"] .album-wrap a {
+  color: var(--gkr-color-link);
+}
+
+html[data-theme="dark"] .album-wrap a:hover {
+  color: var(--gkr-color-link-hover);
+}

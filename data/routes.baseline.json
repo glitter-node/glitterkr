@@ -1,0 +1,484 @@
+{
+  "routes": [
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/.well-known/g7-signing-key.json"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/.well-known/security.txt"
+    },
+    {
+      "type": "http",
+      "method": "POST",
+      "path": "/_ops/event/ingest"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/_ops/event/query"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/_ops/event/truth"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/_ops/observability/drift-detector"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/_ops/observability/exposure-model"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/_ops/observability/trust-path"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/admin/audit"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/admin/audit/block-candidates"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/admin/audit/block-candidates/{candidate_id}"
+    },
+    {
+      "type": "http",
+      "method": "POST",
+      "path": "/admin/audit/block-candidates/{candidate_id}/approve"
+    },
+    {
+      "type": "http",
+      "method": "POST",
+      "path": "/admin/audit/block-candidates/{candidate_id}/reject"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/admin/audit/digest"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/admin/console"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/admin/console/album"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/admin/console/audit"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/admin/console/guest-requests"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/admin/console/guest-requests/{no}"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/admin/console/login"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/admin/console/presence"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/admin/console/user/{user_id}"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/admin/console/users"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/album"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/album/{category}"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/album/{category}/{slug}"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/album/{category}/{slug}/photobook"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/api/admin/album/albums"
+    },
+    {
+      "type": "http",
+      "method": "POST",
+      "path": "/api/admin/album/albums"
+    },
+    {
+      "type": "http",
+      "method": "DELETE",
+      "path": "/api/admin/album/albums/{album_id}"
+    },
+    {
+      "type": "http",
+      "method": "PUT",
+      "path": "/api/admin/album/albums/{album_id}"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/api/admin/album/albums/{album_id}/items"
+    },
+    {
+      "type": "http",
+      "method": "POST",
+      "path": "/api/admin/album/albums/{album_id}/items"
+    },
+    {
+      "type": "http",
+      "method": "DELETE",
+      "path": "/api/admin/album/items/{item_id}"
+    },
+    {
+      "type": "http",
+      "method": "POST",
+      "path": "/api/admin/album/items/{item_id}/set-cover"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/api/admin/audit"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/api/admin/audit/digest"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/api/admin/guest-requests"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/api/admin/guest-requests/{no}"
+    },
+    {
+      "type": "http",
+      "method": "PUT",
+      "path": "/api/admin/guest-requests/{no}"
+    },
+    {
+      "type": "http",
+      "method": "POST",
+      "path": "/api/admin/guest-requests/{no}/approve"
+    },
+    {
+      "type": "http",
+      "method": "POST",
+      "path": "/api/admin/guest-requests/{no}/reject"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/api/admin/infra/summary"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/api/admin/users"
+    },
+    {
+      "type": "http",
+      "method": "POST",
+      "path": "/auth/change_password"
+    },
+    {
+      "type": "http",
+      "method": "POST",
+      "path": "/auth/login"
+    },
+    {
+      "type": "http",
+      "method": "POST",
+      "path": "/auth/logout"
+    },
+    {
+      "type": "http",
+      "method": "POST",
+      "path": "/auth/logout_all"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/auth/me"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/auth/passkey/begin"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/auth/passkey/finish"
+    },
+    {
+      "type": "http",
+      "method": "POST",
+      "path": "/auth/passkey/finish"
+    },
+    {
+      "type": "http",
+      "method": "POST",
+      "path": "/auth/password_reset_confirm"
+    },
+    {
+      "type": "http",
+      "method": "POST",
+      "path": "/auth/password_reset_request"
+    },
+    {
+      "type": "http",
+      "method": "PATCH",
+      "path": "/auth/profile"
+    },
+    {
+      "type": "http",
+      "method": "POST",
+      "path": "/auth/refresh"
+    },
+    {
+      "type": "http",
+      "method": "POST",
+      "path": "/auth/register"
+    },
+    {
+      "type": "http",
+      "method": "POST",
+      "path": "/auth/resend_verification"
+    },
+    {
+      "type": "http",
+      "method": "POST",
+      "path": "/auth/temp_request"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/auth/temp_verify"
+    },
+    {
+      "type": "http",
+      "method": "POST",
+      "path": "/auth/upload-grant"
+    },
+    {
+      "type": "http",
+      "method": "POST",
+      "path": "/auth/upload/avatar"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/auth/verify"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/bridge/presence_session"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/bridge/public_session"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/bridge/session"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/change_password"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/email_verifier/"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/favicon.ico"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/g7-signing-key"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/guest/service-request"
+    },
+    {
+      "type": "http",
+      "method": "POST",
+      "path": "/guest/service-request"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/health"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/infra"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/infra_struct"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/ip"
+    },
+    {
+      "type": "http",
+      "method": "POST",
+      "path": "/ip"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/lab"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/login"
+    },
+    {
+      "type": "http",
+      "method": "POST",
+      "path": "/lookup/email"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/profile"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/register"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/register_success"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/reset-password"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/robots.txt"
+    },
+    {
+      "type": "http",
+      "method": "POST",
+      "path": "/send_message"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/sitemap.xml"
+    },
+    {
+      "type": "http",
+      "method": "POST",
+      "path": "/users/{user_no}/avatar"
+    },
+    {
+      "type": "http",
+      "method": "POST",
+      "path": "/users/{user_no}/icon"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/vlog"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/work"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/work/new-request"
+    },
+    {
+      "type": "http",
+      "method": "POST",
+      "path": "/work/new-request"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/work/reviews"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/works"
+    }
+  ]
+}

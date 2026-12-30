@@ -1,0 +1,34 @@
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+    padding: 0;
+    margin: -1px;
+}
+
+.app-header .brand-mark,
+.app-header .theme-toggle,
+.app-header .nav-toggle {
+    flex-shrink: 0;
+}
+
+.app-header .nav-user-button {
+    max-inline-size: 12rem;
+}
+
+.app-header #nav-user-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+    .app-header .nav-user-button {
+        max-inline-size: 100%;
+    }
+}

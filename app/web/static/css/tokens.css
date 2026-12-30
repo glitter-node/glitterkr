@@ -1,0 +1,276 @@
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url("/static/fonts/inter/Inter18pt-Regular.woff2") format("woff2")}
+
+@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url("/static/fonts/inter/Inter18pt-Medium.woff2") format("woff2")}
+
+@font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url("/static/fonts/inter/Inter18pt-Bold.woff2") format("woff2")}
+
+@font-face{font-family:"Noto Sans";font-style:normal;font-weight:400;font-display:swap;src:url("/static/fonts/notosans/NotoSans-Regular.woff2") format("woff2")}
+
+@font-face{font-family:"Noto Sans";font-style:normal;font-weight:500;font-display:swap;src:url("/static/fonts/notosans/NotoSans-Medium.woff2") format("woff2")}
+
+@font-face{font-family:"Noto Sans";font-style:normal;font-weight:700;font-display:swap;src:url("/static/fonts/notosans/NotoSans-Bold.woff2") format("woff2")}
+
+:root {
+  --gkr-ref-font-family-sans: "Inter","Noto Sans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --gkr-ref-color-brand-900: #22333b;
+  --gkr-ref-color-brand-700: #344955;
+  --gkr-ref-color-brand-500: #405862;
+  --gkr-ref-color-brand-300: #6b7d86;
+  --gkr-ref-color-surface-base: #ffffff;
+  --gkr-ref-color-surface-panel: #fcfcfc;
+  --gkr-ref-color-surface-elevated: #f3f4f6;
+  --gkr-ref-color-text-strong: #1f2937;
+  --gkr-ref-color-text-muted: #6b7280;
+  --gkr-ref-color-accent: #14b8a6;
+  --gkr-ref-color-accent-secondary: #22d3ee;
+  --gkr-ref-color-danger: #d64545;
+  --gkr-ref-color-warning: #d97706;
+  --gkr-ref-color-link: #0f766e;
+  --gkr-ref-color-link-hover: #115e59;
+  --gkr-ref-color-action-primary: #0f766e;
+  --gkr-ref-color-action-primary-hover: #115e59;
+  --gkr-ref-radius-sm: 6px;
+  --gkr-ref-radius-md: 10px;
+  --gkr-ref-radius-lg: 16px;
+  --gkr-ref-radius-pill: 999px;
+  --gkr-ref-shadow-sm: 0 1px 3px rgba(15,23,42,.08);
+  --gkr-ref-shadow-md: 0 8px 24px rgba(15,23,42,.12);
+  --gkr-ref-space-0: 0;
+  --gkr-ref-space-1: 4px;
+  --gkr-ref-space-2: 8px;
+  --gkr-ref-space-3: 12px;
+  --gkr-ref-space-4: 16px;
+  --gkr-ref-space-5: 24px;
+  --gkr-ref-space-6: 32px;
+  --gkr-ref-space-7: 48px;
+  --gkr-ref-space-8: 64px;
+  --gkr-ref-container-width: 1120px;
+  --gkr-ref-font-size-xs: 12px;
+  --gkr-ref-font-size-sm: 13px;
+  --gkr-ref-font-size-md: 14px;
+  --gkr-ref-font-size-lg: 16px;
+  --gkr-ref-font-size-xl: 18px;
+  --gkr-ref-font-size-2xl: 20px;
+  --gkr-ref-line-height-tight: 1.2;
+  --gkr-ref-line-height-normal: 1.5;
+  --gkr-ref-line-height-relaxed: 1.7;
+  --gkr-ref-border-subtle: 1px solid rgba(15,23,42,.06);
+  --gkr-ref-border-strong: 1px solid rgba(15,23,42,.12);
+  --gkr-ref-border-color-default: rgba(15,23,42,.1);
+  --gkr-ref-border-color-strong: rgba(15,23,42,.18);
+  --gkr-ref-admin-verified-bg: rgba(34,197,94,.18);
+  --gkr-ref-admin-verified-border: rgba(34,197,94,.5);
+  --gkr-ref-admin-admin-bg: rgba(59,130,246,.18);
+  --gkr-ref-admin-admin-border: rgba(59,130,246,.5);
+  --gkr-ref-admin-super-bg: rgba(129,140,248,.24);
+  --gkr-ref-admin-super-border: rgba(129,140,248,.6);
+  --gkr-ref-admin-inactive-bg: rgba(239,68,68,.18);
+  --gkr-ref-admin-inactive-border: rgba(239,68,68,.5);
+  --gkr-ref-background-header: radial-gradient(ellipse 140% 140% at top right,rgba(20,184,166,.10),rgba(20,184,166,0) 60%);
+  --gkr-ref-background-footer: radial-gradient(ellipse 140% 140% at bottom right,rgba(20,184,166,.12),rgba(20,184,166,0) 62%);
+  --gkr-ref-font-family-mono: ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
+  --gkr-ref-motion-fast: .15s ease;
+}
+
+html[data-theme=dark] {
+  --gkr-ref-color-brand-900: #d7dde1;
+  --gkr-ref-color-brand-700: #aebbc3;
+  --gkr-ref-color-brand-500: #8093a0;
+  --gkr-ref-color-brand-300: #6b808b;
+  --gkr-ref-color-surface-base: #03040a;
+  --gkr-ref-color-surface-panel: #070b14;
+  --gkr-ref-color-surface-elevated: #0b1220;
+  --gkr-ref-color-text-strong: #e6eaee;
+  --gkr-ref-color-text-muted: #a1abb4;
+  --gkr-ref-color-accent: #1fd4c1;
+  --gkr-ref-color-accent-secondary: #4fdce9;
+  --gkr-ref-color-danger: #f28a8a;
+  --gkr-ref-color-warning: #f6c86a;
+  --gkr-ref-color-link: #79d7ec;
+  --gkr-ref-color-link-hover: #b5f0ff;
+  --gkr-ref-color-action-primary: #1fd4c1;
+  --gkr-ref-color-action-primary-hover: #4fdce9;
+  --gkr-ref-shadow-sm: 0 1px 3px rgba(0,0,0,.55);
+  --gkr-ref-shadow-md: 0 14px 34px rgba(0,0,0,.72);
+  --gkr-ref-border-subtle: 1px solid rgba(148,163,184,.18);
+  --gkr-ref-border-strong: 1px solid rgba(148,163,184,.34);
+  --gkr-ref-border-color-default: rgba(148,163,184,.22);
+  --gkr-ref-border-color-strong: rgba(148,163,184,.38);
+  --gkr-ref-admin-verified-bg: rgba(34,197,94,.32);
+  --gkr-ref-admin-verified-border: rgba(134,239,172,.75);
+  --gkr-ref-admin-admin-bg: rgba(59,130,246,.28);
+  --gkr-ref-admin-admin-border: rgba(147,197,253,.75);
+  --gkr-ref-admin-super-bg: rgba(129,140,248,.38);
+  --gkr-ref-admin-super-border: rgba(165,180,252,1);
+  --gkr-ref-admin-inactive-bg: rgba(239,68,68,.30);
+  --gkr-ref-admin-inactive-border: rgba(248,113,113,.82);
+  --gkr-ref-background-page: radial-gradient(circle at 18% 10%,rgba(31,212,193,.12) 0,rgba(31,212,193,0) 46%),radial-gradient(circle at 86% 18%,rgba(79,220,233,.08) 0,rgba(79,220,233,0) 44%),linear-gradient(180deg,#03040a 0%,#020617 55%,#01020a 100%);
+  --gkr-ref-background-header: radial-gradient(ellipse 140% 140% at top right,rgba(34,211,238,.20),rgba(34,211,238,0) 60%),radial-gradient(ellipse 120% 120% at top right,rgba(20,184,166,.16),rgba(20,184,166,0) 55%);
+  --gkr-ref-background-footer: radial-gradient(ellipse 140% 140% at bottom right,rgba(34,211,238,.18),rgba(34,211,238,0) 62%),radial-gradient(ellipse 120% 120% at bottom right,rgba(20,184,166,.14),rgba(20,184,166,0) 60%);
+}
+
+:root {
+  --gkr-font-family-sans: var(--gkr-ref-font-family-sans);
+  --gkr-color-brand-900: var(--gkr-ref-color-brand-900);
+  --gkr-color-brand-700: var(--gkr-ref-color-brand-700);
+  --gkr-color-brand-500: var(--gkr-ref-color-brand-500);
+  --gkr-color-brand-300: var(--gkr-ref-color-brand-300);
+  --gkr-color-surface-base: var(--gkr-ref-color-surface-base);
+  --gkr-color-surface-panel: var(--gkr-ref-color-surface-panel);
+  --gkr-color-surface-elevated: var(--gkr-ref-color-surface-elevated);
+  --gkr-color-text-strong: var(--gkr-ref-color-text-strong);
+  --gkr-color-text-muted: var(--gkr-ref-color-text-muted);
+  --gkr-color-accent: var(--gkr-ref-color-accent);
+  --gkr-color-accent-secondary: var(--gkr-ref-color-accent-secondary);
+  --gkr-color-danger: var(--gkr-ref-color-danger);
+  --gkr-color-warning: var(--gkr-ref-color-warning);
+  --gkr-color-link: var(--gkr-ref-color-link);
+  --gkr-color-link-hover: var(--gkr-ref-color-link-hover);
+  --gkr-color-action-primary: var(--gkr-ref-color-action-primary);
+  --gkr-color-action-primary-hover: var(--gkr-ref-color-action-primary-hover);
+  --gkr-radius-sm: var(--gkr-ref-radius-sm);
+  --gkr-radius-md: var(--gkr-ref-radius-md);
+  --gkr-radius-lg: var(--gkr-ref-radius-lg);
+  --gkr-radius-pill: var(--gkr-ref-radius-pill);
+  --gkr-shadow-sm: var(--gkr-ref-shadow-sm);
+  --gkr-shadow-md: var(--gkr-ref-shadow-md);
+  --gkr-space-0: var(--gkr-ref-space-0);
+  --gkr-space-1: var(--gkr-ref-space-1);
+  --gkr-space-2: var(--gkr-ref-space-2);
+  --gkr-space-3: var(--gkr-ref-space-3);
+  --gkr-space-4: var(--gkr-ref-space-4);
+  --gkr-space-5: var(--gkr-ref-space-5);
+  --gkr-space-6: var(--gkr-ref-space-6);
+  --gkr-space-7: var(--gkr-ref-space-7);
+  --gkr-space-8: var(--gkr-ref-space-8);
+  --gkr-container-width: var(--gkr-ref-container-width);
+  --gkr-font-size-xs: var(--gkr-ref-font-size-xs);
+  --gkr-font-size-sm: var(--gkr-ref-font-size-sm);
+  --gkr-font-size-md: var(--gkr-ref-font-size-md);
+  --gkr-font-size-lg: var(--gkr-ref-font-size-lg);
+  --gkr-font-size-xl: var(--gkr-ref-font-size-xl);
+  --gkr-font-size-2xl: var(--gkr-ref-font-size-2xl);
+  --gkr-line-height-tight: var(--gkr-ref-line-height-tight);
+  --gkr-line-height-normal: var(--gkr-ref-line-height-normal);
+  --gkr-line-height-relaxed: var(--gkr-ref-line-height-relaxed);
+  --gkr-border-subtle: var(--gkr-ref-border-subtle);
+  --gkr-border-strong: var(--gkr-ref-border-strong);
+  --gkr-border-color-default: var(--gkr-ref-border-color-default);
+  --gkr-border-color-strong: var(--gkr-ref-border-color-strong);
+  --gkr-background-page-surface: var(--gkr-color-surface-base);
+  --gkr-background-panel-surface: var(--gkr-color-surface-panel);
+  --gkr-background-elevated-surface: var(--gkr-color-surface-elevated);
+  --gkr-admin-verified-bg: var(--gkr-ref-admin-verified-bg);
+  --gkr-admin-verified-border: var(--gkr-ref-admin-verified-border);
+  --gkr-admin-admin-bg: var(--gkr-ref-admin-admin-bg);
+  --gkr-admin-admin-border: var(--gkr-ref-admin-admin-border);
+  --gkr-admin-super-bg: var(--gkr-ref-admin-super-bg);
+  --gkr-admin-super-border: var(--gkr-ref-admin-super-border);
+  --gkr-admin-inactive-bg: var(--gkr-ref-admin-inactive-bg);
+  --gkr-admin-inactive-border: var(--gkr-ref-admin-inactive-border);
+  --gkr-background-page: radial-gradient(circle at top left,rgba(20,184,166,.10),var(--gkr-color-surface-elevated) 45%,var(--gkr-color-surface-panel) 100%);
+  --gkr-background-header: var(--gkr-ref-background-header);
+  --gkr-background-footer: var(--gkr-ref-background-footer);
+  --gkr-font-family-mono: var(--gkr-ref-font-family-mono);
+  --gkr-motion-fast: var(--gkr-ref-motion-fast);
+}
+
+html[data-theme=dark] {
+  --gkr-background-page: var(--gkr-ref-background-page);
+  --gkr-background-page-surface: var(--gkr-color-surface-base);
+  --gkr-background-panel-surface: var(--gkr-color-surface-panel);
+  --gkr-background-elevated-surface: var(--gkr-color-surface-elevated);
+}
+
+:root {
+  --font-main: var(--gkr-font-family-sans);
+  --primary-900: var(--gkr-color-brand-900);
+  --primary-700: var(--gkr-color-brand-700);
+  --primary-500: var(--gkr-color-brand-500);
+  --primary-300: var(--gkr-color-brand-300);
+  --surface-0: var(--gkr-color-surface-base);
+  --surface-1: var(--gkr-color-surface-panel);
+  --surface-2: var(--gkr-color-surface-elevated);
+  --text-strong: var(--gkr-color-text-strong);
+  --text-muted: var(--gkr-color-text-muted);
+  --accent: var(--gkr-color-accent);
+  --accent-weak: var(--gkr-color-accent-secondary);
+  --danger: var(--gkr-color-danger);
+  --warning: var(--gkr-color-warning);
+  --link-color: var(--gkr-color-link);
+  --link-hover: var(--gkr-color-link-hover);
+  --btn-primary-bg: var(--gkr-color-action-primary);
+  --btn-primary-hover-bg: var(--gkr-color-action-primary-hover);
+  --radius-sm: var(--gkr-radius-sm);
+  --radius-md: var(--gkr-radius-md);
+  --radius-lg: var(--gkr-radius-lg);
+  --radius-pill: var(--gkr-radius-pill);
+  --shadow-sm: var(--gkr-shadow-sm);
+  --shadow-md: var(--gkr-shadow-md);
+  --space-0: var(--gkr-space-0);
+  --space-1: var(--gkr-space-1);
+  --space-2: var(--gkr-space-2);
+  --space-3: var(--gkr-space-3);
+  --space-4: var(--gkr-space-4);
+  --space-5: var(--gkr-space-5);
+  --space-6: var(--gkr-space-6);
+  --space-7: var(--gkr-space-7);
+  --space-8: var(--gkr-space-8);
+  --container-width: var(--gkr-container-width);
+  --font-size-xs: var(--gkr-font-size-xs);
+  --font-size-sm: var(--gkr-font-size-sm);
+  --font-size-md: var(--gkr-font-size-md);
+  --font-size-lg: var(--gkr-font-size-lg);
+  --font-size-xl: var(--gkr-font-size-xl);
+  --font-size-2xl: var(--gkr-font-size-2xl);
+  --line-height-tight: var(--gkr-line-height-tight);
+  --line-height-normal: var(--gkr-line-height-normal);
+  --line-height-relaxed: var(--gkr-line-height-relaxed);
+  --border-subtle: var(--gkr-border-subtle);
+  --border-strong: var(--gkr-border-strong);
+  --border-color-default: var(--gkr-border-color-default);
+  --border-color-strong: var(--gkr-border-color-strong);
+  --surface-main-bg: var(--gkr-background-page-surface);
+  --surface-panel-bg: var(--gkr-background-panel-surface);
+  --surface-elevated-bg: var(--gkr-background-elevated-surface);
+  --admin-verified-bg: var(--gkr-admin-verified-bg);
+  --admin-verified-border: var(--gkr-admin-verified-border);
+  --admin-admin-bg: var(--gkr-admin-admin-bg);
+  --admin-admin-border: var(--gkr-admin-admin-border);
+  --admin-super-bg: var(--gkr-admin-super-bg);
+  --admin-super-border: var(--gkr-admin-super-border);
+  --admin-inactive-bg: var(--gkr-admin-inactive-bg);
+  --admin-inactive-border: var(--gkr-admin-inactive-border);
+  --page-bg: var(--gkr-background-page);
+  --header-grad: var(--gkr-background-header);
+  --footer-grad: var(--gkr-background-footer);
+  --font-mono: var(--gkr-font-family-mono);
+  --code-font: var(--gkr-font-family-mono);
+  --transition-fast: var(--gkr-motion-fast);
+}
+
+:root:lang(ko) {
+  --gkr-ref-font-family-sans: "Inter","Noto Sans","Noto Sans CJK KR","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+
+:root:lang(ja) {
+  --gkr-ref-font-family-sans: "Inter","Noto Sans","Noto Sans CJK JP","Noto Sans JP","Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+
+:root:lang(zh-CN) {
+  --gkr-ref-font-family-sans: "Inter","Noto Sans","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+
+:root:lang(zh-TW) {
+  --gkr-ref-font-family-sans: "Inter","Noto Sans","Noto Sans CJK TC","Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --gkr-ref-motion-fast: 0s ease;
+  }
+}
+
+html{font-family:var(--font-main)}
+
+.is-hidden{display:none!important}

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}{{ "Audit Digest · glitter"|gkr_document_t }}{% endblock %}
+{% block meta_description %}{{ "Operational audit digest and anomaly monitoring for glitter.kr."|gkr_document_t }}{% endblock %}
+{% block canonical_url %}https://glitter.kr/admin/audit/digest{% endblock %}
+{% block og_title %}{{ "Audit Digest · glitter"|gkr_document_t }}{% endblock %}
+{% block og_description %}{{ "Operational digest view for security and auth audit trends and anomaly flags."|gkr_document_t }}{% endblock %}
+{% block og_url %}https://glitter.kr/admin/audit/digest{% endblock %}
+{% block twitter_title %}{{ "Audit Digest · glitter"|gkr_document_t }}{% endblock %}
+{% block twitter_description %}{{ "Operational digest with 5-minute buckets and anomaly flags."|gkr_document_t }}{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/glitter_admin.css?v=2">
+<link rel="stylesheet" href="/static/css/admin_audit_digest.css">
+{% endblock %}
+{% block content %}
+<div class="admin-shell">
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar-brand">
+      <div class="admin-sidebar-logo">💎</div>
+      <div class="admin-sidebar-title">{{ "glitter console"|gkr_document_t }}</div>
+    </div>
+    <nav class="admin-sidebar-nav">
+      <a href="/admin/console/users" class="admin-nav-item"><span class="admin-nav-label">{{ "Users"|gkr_document_t }}</span></a>
+      <a href="/admin/audit" class="admin-nav-item"><span class="admin-nav-label">{{ "Audit Log"|gkr_document_t }}</span></a>
+      <a href="/admin/audit/digest" class="admin-nav-item admin-nav-item-active"><span class="admin-nav-label">{{ "Audit Digest"|gkr_document_t }}</span></a>
+      <a href="/admin/audit/block-candidates" class="admin-nav-item"><span class="admin-nav-label">{{ "Block Candidates"|gkr_document_t }}</span></a>
+      <a href="/admin/console/presence" class="admin-nav-item"><span class="admin-nav-label">{{ "Presence"|gkr_document_t }}</span></a>
+      <a href="/admin/console/guest-requests" class="admin-nav-item"><span class="admin-nav-label">{{ "Guest Requests"|gkr_document_t }}</span></a>
+    </nav>
+    <div class="admin-sidebar-footer">
+      <div id="admin-current-email" class="admin-current-email"></div>
+      <button id="admin-logout" type="button" class="admin-button ghost small">{{ "Logout"|gkr_document_t }}</button>
+    </div>
+  </aside>
+  <main class="admin-main">
+    <header class="admin-main-header">
+      <div>
+        <h1 class="admin-main-title">{{ "Audit Digest"|gkr_document_t }}</h1>
+        <p class="admin-main-subtitle">{{ "5-minute operational summary"|gkr_document_t }}</p>
+      </div>
+      <div class="admin-header-actions">
+        <button id="audit-digest-refresh" type="button" class="admin-button ghost">{{ "Refresh"|gkr_document_t }}</button>
+      </div>
+    </header>
+    <section class="admin-toolbar">
+      <div class="admin-field-inline">
+        <span class="admin-label">{{ "Rule A"|gkr_document_t }}</span>
+        <input id="rule-a-threshold" type="number" min="1" value="30">
+      </div>
+      <div class="admin-field-inline">
+        <span class="admin-label">{{ "Rule B"|gkr_document_t }}</span>
+        <input id="rule-b-threshold" type="number" min="1" value="10">
+      </div>
+      <div class="admin-field-inline">
+        <span class="admin-label">{{ "Rule C"|gkr_document_t }}</span>
+        <input id="rule-c-threshold" type="number" min="1" value="50">
+      </div>
+    </section>
+    <section class="admin-table-wrap audit-digest-section">
+      <h2 class="section-title">{{ "Timeline (Last 60 Minutes)"|gkr_document_t }}</h2>
+      <div id="audit-digest-timeline" class="audit-digest-timeline"></div>
+    </section>
+    <section class="admin-table-wrap audit-digest-section">
+      <h2 class="section-title">{{ "Anomaly Flags"|gkr_document_t }}</h2>
+      <div id="audit-digest-anomalies" class="audit-digest-anomalies"></div>
+    </section>
+    <section class="admin-table-wrap audit-digest-section">
+      <h2 class="section-title">{{ "Top IPs"|gkr_document_t }}</h2>
+      <table class="admin-table">
+        <thead><tr><th>IP</th><th>{{ "Event"|gkr_document_t }}</th><th>{{ "Total"|gkr_document_t }}</th><th>{{ "Last Seen"|gkr_document_t }}</th></tr></thead>
+        <tbody id="audit-digest-top-ips"></tbody>
+      </table>
+    </section>
+    <section class="admin-table-wrap audit-digest-section">
+      <h2 class="section-title">{{ "Top Users"|gkr_document_t }}</h2>
+      <table class="admin-table">
+        <thead><tr><th>{{ "User ID"|gkr_document_t }}</th><th>{{ "Event"|gkr_document_t }}</th><th>{{ "Total"|gkr_document_t }}</th><th>{{ "Last Seen"|gkr_document_t }}</th></tr></thead>
+        <tbody id="audit-digest-top-users"></tbody>
+      </table>
+    </section>
+    <section class="admin-table-wrap audit-digest-section">
+      <h2 class="section-title">{{ "Top Paths"|gkr_document_t }}</h2>
+      <table class="admin-table">
+        <thead><tr><th>{{ "Path"|gkr_document_t }}</th><th>{{ "Event"|gkr_document_t }}</th><th>{{ "Total"|gkr_document_t }}</th><th>{{ "Last Seen"|gkr_document_t }}</th></tr></thead>
+        <tbody id="audit-digest-top-paths"></tbody>
+      </table>
+    </section>
+  </main>
+</div>
+{% include "partials/admin_locale.html" %}<script src="{{ request.url_for('static', path='js/admin_shell.min.js') }}"></script>
+<script src="{{ request.url_for('static', path='js/admin_audit_digest.js') }}?v=2"></script>
+{% endblock %}

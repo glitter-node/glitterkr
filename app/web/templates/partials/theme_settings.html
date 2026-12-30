@@ -1,0 +1,72 @@
+<dialog id="gkr-theme-settings" class="gkr-theme-settings" aria-labelledby="gkr-theme-settings-title" data-preview-only="{{ 'false' if gkr_adaptive_enabled|default(false) else 'true' }}">
+  <form id="gkr-theme-settings-form" novalidate>
+    <div class="gkr-theme-heading">
+      <h2 id="gkr-theme-settings-title">{{ "Theme settings"|gkr_document_t }}</h2>
+      <button type="button" id="gkr-theme-close" class="gkr-theme-close" aria-label="{{ 'Close'|gkr_document_t }}">×</button>
+    </div>
+    <div class="gkr-theme-fields">
+      <div class="gkr-theme-controls">
+        <fieldset class="gkr-theme-mode">
+          <legend>{{ "Display mode"|gkr_document_t }}</legend>
+          <div class="gkr-theme-segments">
+            <label><input type="radio" name="gkr-mode" value="light"><span>{{ "Light"|gkr_document_t }}</span></label>
+            <label><input type="radio" name="gkr-mode" value="dark"><span>{{ "Dark"|gkr_document_t }}</span></label>
+            <label><input type="radio" name="gkr-mode" value="system"><span>{{ "System"|gkr_document_t }}</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="gkr-theme-color-controls" id="gkr-theme-color-controls">
+          <legend>{{ "Custom colors"|gkr_document_t }}</legend>
+          <label class="gkr-theme-label" for="gkr-theme-preset">{{ "Preset"|gkr_document_t }}</label>
+          <select id="gkr-theme-preset">
+            <option value="default">{{ "Glitter.kr default"|gkr_document_t }}</option>
+            <option value="teal">{{ "Teal palette"|gkr_document_t }}</option>
+            <option value="blue">{{ "Blue palette"|gkr_document_t }}</option>
+            <option value="warm">{{ "Warm palette"|gkr_document_t }}</option>
+            <option value="custom" disabled>{{ "Custom palette"|gkr_document_t }}</option>
+          </select>
+          <div class="gkr-theme-range">
+            <label for="gkr-theme-hue">{{ "Hue"|gkr_document_t }}</label><output id="gkr-theme-hue-value" for="gkr-theme-hue"></output>
+            <input id="gkr-theme-hue" type="range" min="0" max="359" step="1" value="180">
+          </div>
+          <div class="gkr-theme-range">
+            <label for="gkr-theme-chroma">{{ "Background saturation"|gkr_document_t }}</label><output id="gkr-theme-chroma-value" for="gkr-theme-chroma"></output>
+            <input id="gkr-theme-chroma" type="range" min="0" max="100" step="1" value="0">
+          </div>
+          <div class="gkr-theme-range">
+            <label for="gkr-theme-brightness">{{ "Background brightness"|gkr_document_t }}</label><output id="gkr-theme-brightness-value" for="gkr-theme-brightness"></output>
+            <input id="gkr-theme-brightness" type="range" min="0" max="100" step="1" value="100">
+          </div>
+          <label class="gkr-theme-label" for="gkr-theme-hex">{{ "HEX background color"|gkr_document_t }}</label>
+          <input id="gkr-theme-hex" type="text" maxlength="7" pattern="#[0-9a-fA-F]{6}" autocapitalize="off" spellcheck="false" autocomplete="off" placeholder="#405862" aria-describedby="gkr-theme-hex-message">
+          <p id="gkr-theme-hex-message" class="gkr-theme-hint" aria-live="polite"></p>
+          <button type="button" id="gkr-theme-reset" class="gkr-theme-reset">{{ "Restore default colors"|gkr_document_t }}</button>
+        </fieldset>
+      </div>
+      <section class="gkr-theme-preview-section" aria-labelledby="gkr-theme-preview-title">
+        <h3 id="gkr-theme-preview-title">{{ "Live preview"|gkr_document_t }}</h3>
+        <div id="gkr-theme-preview" class="gkr-theme-preview" data-preview-mode="light" data-preview-kind="default">
+          <div class="gkr-theme-preview-caption">Glitter.kr</div>
+          <div class="gkr-theme-preview-card">
+            <strong>{{ "Sample text"|gkr_document_t }}</strong>
+            <p>{{ "Sample link"|gkr_document_t }}</p>
+            <div class="gkr-theme-preview-input">{{ "Input"|gkr_document_t }}</div>
+            <span class="gkr-theme-preview-action">{{ "Primary action"|gkr_document_t }}</span>
+          </div>
+          <div class="gkr-theme-preview-meta"><span>{{ "Background color"|gkr_document_t }}</span><output id="gkr-theme-applied-color"></output></div>
+        </div>
+        <p class="gkr-theme-hint">{% if gkr_adaptive_enabled|default(false) %}{{ "Custom colors apply when saved. Display mode controls the default palette."|gkr_document_t }}{% else %}{{ "Custom colors affect the preview only."|gkr_document_t }}{% endif %}</p>
+      </section>
+    </div>
+    <p id="gkr-theme-status" class="gkr-theme-status" role="status" aria-live="polite"
+       data-invalid="{{ 'Enter a six-digit HEX color (for example, #405862).'|gkr_document_t }}"
+       data-approximate="{{ 'The preview uses the closest supported color.'|gkr_document_t }}"
+       data-unavailable="{{ 'Color preview is unavailable in this browser.'|gkr_document_t }}"
+       data-conflict="{{ 'Theme settings changed in another tab. Close and reopen to continue.'|gkr_document_t }}"
+       data-apply-unavailable="{{ 'Custom colors were saved, but could not be applied to this page.'|gkr_document_t }}"
+       data-storage="{{ 'Settings changed for this page only. Browser storage is unavailable.'|gkr_document_t }}"></p>
+    <div class="gkr-theme-actions">
+      <button type="button" id="gkr-theme-cancel">{{ "Cancel"|gkr_document_t }}</button>
+      <button type="submit" id="gkr-theme-save">{{ "Save settings"|gkr_document_t }}</button>
+    </div>
+  </form>
+</dialog>

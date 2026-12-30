@@ -1,0 +1,8 @@
+Nanum Gothic Coding 2.5
+Copyright (c) 2016 NAVER Corporation. All rights reserved.
+Font designed by Sandoll Communications Inc.
+Licensed under the SIL Open Font License 1.1.
+Reserved Font Names: NanumGothicCoding, NanumGothicCoding-Bold.
+Converted from official TTF files to WOFF2 without subsetting.
+Upstream: https://github.com/naver/nanumfont/releases/tag/VER2.5
+See README.md and COPYRIGHT.debian.txt for license evidence.

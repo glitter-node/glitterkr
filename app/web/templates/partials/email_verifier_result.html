@@ -1,0 +1,99 @@
+{% set status_labels = {
+    "ERROR": "Error"|gkr_document_t,
+    "INVALID": "Invalid"|gkr_document_t,
+    "UNKNOWN": "Unknown"|gkr_document_t,
+    "DOES_NOT_EXIST": "Not found"|gkr_document_t,
+    "CATCH_ALL": "Catch-all"|gkr_document_t,
+    "LIKELY_EXISTS": "Likely exists"|gkr_document_t
+} %}
+{% set verdict_labels = {
+    "ERROR": "Error"|gkr_document_t,
+    "INVALID": "Invalid"|gkr_document_t,
+    "UNKNOWN": "Unknown"|gkr_document_t,
+    "NOT FOUND": "Not found"|gkr_document_t,
+    "CATCH-ALL": "Catch-all"|gkr_document_t,
+    "LIKELY EXISTS": "Likely exists"|gkr_document_t,
+    "NO MX": "No MX"|gkr_document_t
+} %}
+{% set reason_labels = {
+    "Server explicitly rejected recipient (definitive)": "Server explicitly rejected recipient (definitive)"|gkr_document_t,
+    "No RCPT verdict returned": "No RCPT verdict returned"|gkr_document_t,
+    "Server accepts random recipients (catch-all)": "Server accepts random recipients (catch-all)"|gkr_document_t,
+    "Target accepted but random not accepted": "Target accepted but random not accepted"|gkr_document_t,
+    "Target accepted but random rejected": "Target accepted but random rejected"|gkr_document_t,
+    "Target rejected (similar to random)": "Target rejected (similar to random)"|gkr_document_t,
+    "Temporary failure / throttling / greylisting": "Temporary failure / throttling / greylisting"|gkr_document_t,
+    "Inconclusive RCPT behavior": "Inconclusive RCPT behavior"|gkr_document_t,
+    "Too many requests": "Too many requests"|gkr_document_t,
+    "Invalid email length": "Invalid email length"|gkr_document_t,
+    "Invalid email format": "Invalid email format"|gkr_document_t,
+    "Invalid domain": "Invalid domain"|gkr_document_t,
+    "No MX record found": "No MX record found"|gkr_document_t,
+    "Inconclusive": "Inconclusive"|gkr_document_t,
+    "MX resolved but TCP:25 not reachable": "MX resolved but TCP:25 not reachable"|gkr_document_t,
+    "Probe failed": "Probe failed"|gkr_document_t
+} %}
+{% set is_not_found = result.status == 'DOES_NOT_EXIST' or result.verdict.code == 'does_not_exist' %}
+{% macro verdict() %}
+<span class="ev-badge ev-badge-{{ result.verdict.code }}" data-verdict="{{ result.verdict.code }}">{{ verdict_labels.get(result.verdict.label, result.verdict.label) }}</span>
+<span class="ev-sub"{% if result.verdict.reason not in reason_labels %} lang="en"{% endif %}>{{ reason_labels.get(result.verdict.reason, result.verdict.reason) }}</span>
+{% endmacro %}
+{% macro row(label, description, value) %}
+<div class="ev-row">
+    <div class="ev-k"><div class="ev-k-title">{{ label }}</div><div class="ev-k-desc">{{ description }}</div></div>
+    <div class="ev-v">{{ value }}</div>
+</div>
+{% endmacro %}
+{% macro yes_no(value) %}{{ ("Yes"|gkr_document_t) if value else ("No"|gkr_document_t) }}{% endmacro %}
+<div data-ev-fragment lang="{{ gkr_document_language|default('en') }}" data-status="{{ result.status }}">
+    <section class="ev-card ev-summary">
+        <h2 class="ev-h2">{{ "Summary"|gkr_document_t }}</h2>
+        <div class="ev-summary-grid">
+            <div class="ev-sum-item"><div class="ev-sum-k">{{ "Status"|gkr_document_t }}</div><div class="ev-sum-v">{{ status_labels.get(result.status, result.status) }}</div></div>
+            <div class="ev-sum-item"><div class="ev-sum-k">{{ "Verdict"|gkr_document_t }}</div><div class="ev-sum-v">{{ verdict() }}</div></div>
+            <div class="ev-sum-item"><div class="ev-sum-k">{{ "Input"|gkr_document_t }}</div><div class="ev-sum-v">{{ result.input }}</div></div>
+            <div class="ev-sum-item"><div class="ev-sum-k">{{ "Domain"|gkr_document_t }}</div><div class="ev-sum-v">{{ result.domain|default('') }}</div></div>
+        </div>
+    </section>
+    {% if not is_not_found %}
+    <section class="ev-card">
+        {{ row("Input"|gkr_document_t, "The email address you submitted."|gkr_document_t, result.input) }}
+        {{ row("Domain"|gkr_document_t, "The domain extracted from the email."|gkr_document_t, result.domain|default('')) }}
+        {{ row("Verdict"|gkr_document_t, "Summary result based on DNS and SMTP probe."|gkr_document_t, verdict()) }}
+    </section>
+    {% if result.dns is defined %}
+    <section class="ev-card">
+        <h2 class="ev-h2">DNS</h2>
+        <div class="ev-row">
+            <div class="ev-k"><div class="ev-k-title">MX</div><div class="ev-k-desc">{{ "Mail exchanger hosts for the domain."|gkr_document_t }}</div></div>
+            <div class="ev-v">
+                {% if result.dns.mx %}<ul class="ev-list">{% for mx in result.dns.mx %}<li>{{ mx }}</li>{% endfor %}</ul>{% else %}<span class="ev-muted">{{ "No MX record"|gkr_document_t }}</span>{% endif %}
+            </div>
+        </div>
+        {{ row("A", "IPv4 address record exists for the domain."|gkr_document_t, yes_no(result.dns.a)) }}
+        {{ row("AAAA", "IPv6 address record exists for the domain."|gkr_document_t, yes_no(result.dns.aaaa)) }}
+    </section>
+    {% endif %}
+    {% if result.checks is defined %}
+    <section class="ev-card">
+        <h2 class="ev-h2">SMTP</h2>
+        {% for c in result.checks %}
+        <div class="ev-smtp">
+            {{ row("MX Host"|gkr_document_t, "Target host selected from MX records."|gkr_document_t, c.mx.host) }}
+            {{ row("TCP:25", "Port 25 connectivity to the MX host."|gkr_document_t, yes_no(c.smtp.tcp)) }}
+            <div class="ev-row"><div class="ev-k"><div class="ev-k-title">{{ "Banner"|gkr_document_t }}</div><div class="ev-k-desc">{{ "Initial SMTP greeting line from the server."|gkr_document_t }}</div></div><div class="ev-v ev-pre">{{ c.smtp.banner }}</div></div>
+            <div class="ev-row"><div class="ev-k"><div class="ev-k-title">EHLO</div><div class="ev-k-desc">{{ "Server response to EHLO (capability list)."|gkr_document_t }}</div></div><div class="ev-v ev-pre">{{ c.smtp.ehlo }}</div></div>
+            {{ row("STARTTLS", "Advertised STARTTLS support in EHLO."|gkr_document_t, yes_no(c.smtp.starttls)) }}
+            <div class="ev-row">
+                <div class="ev-k"><div class="ev-k-title">{{ "Capabilities"|gkr_document_t }}</div><div class="ev-k-desc">{{ "Parsed EHLO features (PIPELINING, SIZE, etc.)."|gkr_document_t }}</div></div>
+                <div class="ev-v">{% if c.smtp.capabilities %}<ul class="ev-list">{% for cap in c.smtp.capabilities %}<li>{{ cap }}</li>{% endfor %}</ul>{% else %}<span class="ev-muted">{{ "None"|gkr_document_t }}</span>{% endif %}</div>
+            </div>
+            {% if c.smtp.error %}<div class="ev-row"><div class="ev-k"><div class="ev-k-title">{{ "Error"|gkr_document_t }}</div><div class="ev-k-desc">{{ "Failure reason when the probe did not complete."|gkr_document_t }}</div></div><div class="ev-v ev-err" lang="en">{{ c.smtp.error }}</div></div>{% endif %}
+        </div>
+        {% else %}
+        <div class="ev-muted">{{ "No SMTP checks"|gkr_document_t }}</div>
+        {% endfor %}
+    </section>
+    {% endif %}
+    {% endif %}
+</div>

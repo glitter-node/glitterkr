@@ -1,0 +1,289 @@
+:root {
+  --gkr-component-primary-bg: var(--gkr-color-action-primary);
+  --gkr-component-primary-hover: var(--gkr-color-action-primary-hover);
+  --gkr-component-primary-text: #fff;
+  --gkr-component-control-bg: var(--gkr-color-surface-base);
+  --gkr-component-control-text: var(--gkr-color-text-strong);
+  --gkr-component-control-muted: var(--gkr-color-text-muted);
+  --gkr-component-control-border: #788392;
+  --gkr-component-control-readonly: var(--gkr-color-surface-elevated);
+  --gkr-component-focus-ring: var(--gkr-color-link);
+  --gkr-component-focus-shadow: 0 0 0 3px rgba(15,118,110,.18);
+  --gkr-component-control-scheme: light;
+  --gkr-component-neutral-bg: var(--gkr-color-surface-elevated);
+  --gkr-component-neutral-hover: #e5e7eb;
+  --gkr-component-neutral-text: var(--gkr-color-text-strong);
+  --gkr-component-panel-bg: var(--gkr-color-surface-panel);
+  --gkr-component-panel-border: var(--gkr-border-color-default);
+  --gkr-component-card-bg: rgba(252,252,252,.9);
+  --gkr-component-card-border: rgba(148,163,184,.18);
+  --gkr-component-table-header: var(--gkr-color-surface-elevated);
+  --gkr-component-table-odd: #f9fafb;
+  --gkr-component-table-even: var(--gkr-color-surface-base);
+  --gkr-component-table-line: #e5e7eb;
+  --gkr-component-success-bg: #e7f6ee;
+  --gkr-component-success-text: #166534;
+  --gkr-component-warning-bg: #fff4dc;
+  --gkr-component-warning-text: #92400e;
+  --gkr-component-danger-bg: #fce8e8;
+  --gkr-component-danger-text: #991b1b;
+  --gkr-component-info-bg: #e8f0ff;
+  --gkr-component-info-text: #1d4ed8;
+  --gkr-component-muted-bg: #eef1f4;
+  --gkr-component-muted-text: #475569;
+  --gkr-component-notice-bg: #0f172a;
+  --gkr-component-notice-text: #fff;
+  --gkr-component-notice-success: #166534;
+  --gkr-component-notice-error: #991b1b;
+  --gkr-component-radius-control: var(--gkr-radius-md);
+  --gkr-component-radius-pill: var(--gkr-radius-pill);
+  --gkr-component-radius-panel: var(--gkr-radius-lg);
+  --gkr-component-motion: var(--gkr-motion-fast);
+  --g-line-200: var(--gkr-component-table-line);
+  --g-main-300: var(--gkr-component-focus-ring);
+  --text-900: var(--gkr-component-control-text);
+}
+
+html[data-theme="dark"] {
+  --gkr-component-primary-text: #03040a;
+  --gkr-component-control-border: #708297;
+  --gkr-component-focus-shadow: 0 0 0 3px rgba(79,220,233,.22);
+  --gkr-component-control-scheme: dark;
+  --gkr-component-neutral-hover: #233247;
+  --gkr-component-card-bg: rgba(15,23,42,.96);
+  --gkr-component-card-border: rgba(148,163,184,.4);
+  --gkr-component-table-odd: transparent;
+  --gkr-component-table-even: transparent;
+  --gkr-component-table-line: rgba(148,163,184,.22);
+  --gkr-component-success-bg: #16362b;
+  --gkr-component-success-text: #86efac;
+  --gkr-component-warning-bg: #3c3119;
+  --gkr-component-warning-text: #fcd34d;
+  --gkr-component-danger-bg: #412226;
+  --gkr-component-danger-text: #fca5a5;
+  --gkr-component-info-bg: #1e3150;
+  --gkr-component-info-text: #93c5fd;
+  --gkr-component-muted-bg: #202b3b;
+  --gkr-component-muted-text: #cbd5e1;
+}
+
+html:root :is(.login-btn, .g-submit) {
+  --gkr-component-local-button-radius: var(--gkr-component-radius-control);
+}
+
+html:root .temp-btn {
+  --gkr-component-local-button-radius: var(--gkr-radius-sm);
+}
+
+html:root :is(.btn-primary, .login-btn, .temp-btn, .ev-btn, .g-submit) {
+  background: var(--gkr-component-primary-bg);
+  border: 1px solid var(--gkr-component-primary-bg);
+  border-radius: var(--gkr-component-local-button-radius, var(--gkr-component-radius-pill));
+  color: var(--gkr-component-primary-text);
+  transition: background-color var(--gkr-component-motion), border-color var(--gkr-component-motion), color var(--gkr-component-motion), box-shadow var(--gkr-component-motion);
+}
+
+html:root :is(.btn-primary, .login-btn, .temp-btn, .ev-btn, .g-submit):hover:not(:disabled) {
+  background: var(--gkr-component-primary-hover);
+  border-color: var(--gkr-component-primary-hover);
+  color: var(--gkr-component-primary-text);
+}
+
+html:root :is(.btn-primary, .login-btn, .temp-btn, .ev-btn, .g-submit):active:not(:disabled) {
+  background: var(--gkr-component-primary-bg);
+  border-color: var(--gkr-component-primary-bg);
+  color: var(--gkr-component-primary-text);
+}
+
+html:root :is(.btn-ghost, a.filter-link, .admin-wrap .actions button, .admin-wrap .album-card-actions button) {
+  color: var(--gkr-component-neutral-text);
+  border-color: var(--gkr-component-panel-border);
+}
+
+html:root .admin-button:not(.primary):not(.danger) {
+  color: var(--gkr-component-neutral-text);
+  border-color: var(--gkr-component-panel-border);
+  border-radius: var(--gkr-component-radius-pill);
+}
+
+html:root :is(.admin-wrap .actions button, .admin-wrap .album-card-actions button) {
+  border-radius: var(--gkr-component-radius-control);
+}
+
+html:root :is(.btn-ghost, a.filter-link, .admin-wrap .actions button, .admin-wrap .album-card-actions button):hover:not(:disabled),
+html:root .admin-button:not(.primary):not(.danger):hover:not(:disabled) {
+  background: var(--gkr-component-neutral-hover);
+  color: var(--gkr-component-neutral-text);
+  border-color: var(--gkr-component-control-border);
+}
+
+html:root .work-reviews-filters a.filter-link {
+  border: 1px solid var(--gkr-component-control-border);
+  border-radius: var(--gkr-component-radius-pill);
+}
+
+html:root .work-reviews-filters a.filter-link.is-active,
+html:root .work-reviews-filters a.filter-link.is-active:hover {
+  background: var(--gkr-component-neutral-bg);
+  border-color: var(--gkr-component-focus-ring);
+  color: var(--gkr-component-control-text);
+  font-weight: 600;
+}
+
+html:root :is(.ip-input, .ev-input) {
+  --gkr-component-local-control-radius: var(--gkr-component-radius-pill);
+}
+
+html:root .temp-input {
+  --gkr-component-local-control-radius: var(--gkr-radius-sm);
+}
+
+html:root :is(.form-input, .form-textarea, .login-input, .temp-input, .g-input, .g-textarea, .ip-input, .ev-input, .admin-input, .admin-textarea, .admin-field input, .admin-field-inline input, .admin-field-inline select, .audit-filter-form input, .audit-filter-form select, .form-grid input, .form-grid select, .work-request-form .form-input, .work-request-form .form-textarea):where(:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=file])) {
+  background: var(--gkr-component-control-bg);
+  color: var(--gkr-component-control-text);
+  border: 1px solid var(--gkr-component-control-border);
+  border-radius: var(--gkr-component-local-control-radius, var(--gkr-component-radius-control));
+  color-scheme: var(--gkr-component-control-scheme);
+  transition: border-color var(--gkr-component-motion), box-shadow var(--gkr-component-motion), background-color var(--gkr-component-motion);
+}
+
+html:root :is(.form-input, .form-textarea, .login-input, .temp-input, .g-input, .g-textarea, .ip-input, .ev-input, .admin-input, .admin-textarea, .admin-field input, .admin-field-inline input, .admin-field-inline select, .audit-filter-form input, .audit-filter-form select, .form-grid input, .form-grid select, .work-request-form .form-input, .work-request-form .form-textarea):where(:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=file])):focus {
+  background: var(--gkr-component-control-bg);
+  color: var(--gkr-component-control-text);
+  border-color: var(--gkr-component-focus-ring);
+  box-shadow: var(--gkr-component-focus-shadow);
+}
+
+html:root :is(.form-input, .form-textarea, .login-input, .temp-input, .g-input, .g-textarea, .ip-input, .ev-input, .admin-input, .admin-textarea, .admin-field input, .admin-field-inline input, .audit-filter-form input, .form-grid input, .work-request-form .form-input, .work-request-form .form-textarea)::placeholder {
+  color: var(--gkr-component-control-muted);
+  opacity: 1;
+}
+
+html:root :is(.form-input, .form-textarea, .login-input, .temp-input, .g-input, .g-textarea, .ip-input, .ev-input, .admin-input, .admin-textarea, .admin-field input, .admin-field-inline input, .audit-filter-form input, .form-grid input, .work-request-form .form-input, .work-request-form .form-textarea):where(:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=file]))[readonly] {
+  background: var(--gkr-component-control-readonly);
+  color: var(--gkr-component-control-text);
+}
+
+html:root :is(.form-input, .form-textarea, .login-input, .temp-input, .g-input, .g-textarea, .ip-input, .ev-input, .admin-input, .admin-textarea, .admin-field input, .admin-field-inline input, .admin-field-inline select, .audit-filter-form input, .audit-filter-form select, .form-grid input, .form-grid select, .work-request-form input, .work-request-form textarea):where(:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=file])):disabled {
+  background: var(--gkr-component-control-readonly);
+  color: var(--gkr-component-control-muted);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+html:root :is(.btn, .btn-primary, .btn-ghost, .admin-button, .login-btn, .temp-btn, .g-submit, .ev-btn, .filter-link, .nav-link, .theme-toggle, .nav-toggle, .work-action-card, .admin-wrap .actions button, .admin-wrap .album-card-actions button):focus-visible {
+  outline: 2px solid var(--gkr-component-focus-ring);
+  outline-offset: 2px;
+}
+
+html:root :is(button.btn, button.btn-primary, button.btn-ghost, button.admin-button, button.login-btn, button.temp-btn, button.g-submit, button.ev-btn, .admin-wrap .actions button, .admin-wrap .album-card-actions button):disabled {
+  background: var(--gkr-component-control-readonly);
+  border-color: var(--gkr-component-control-border);
+  color: var(--gkr-component-control-muted);
+  cursor: not-allowed !important;
+  box-shadow: none;
+  opacity: 1;
+  transform: none;
+}
+
+html:root .app-shell .card {
+  background: var(--gkr-component-card-bg);
+  border-color: var(--gkr-component-card-border);
+  border-radius: var(--gkr-component-radius-panel);
+  box-shadow: var(--gkr-shadow-sm);
+}
+
+html:root :is(.ev-form, .ev-card, .admin-wrap .panel, .admin-wrap .album-card, .reviews-table-wrap, .work-reviews-page .empty-state) {
+  background: var(--gkr-component-panel-bg);
+  border-color: var(--gkr-component-panel-border);
+}
+
+html:root :is(.ev-form, .ev-card) {
+  border-radius: var(--gkr-component-radius-panel);
+}
+
+html:root :is(.album-wrap .card, .album-wrap .item, .album-wrap .page) {
+  border-color: var(--gkr-component-panel-border);
+}
+
+html:root .album-wrap .card-cover {
+  background: var(--gkr-color-surface-elevated);
+}
+
+html:root .work-action-card:hover {
+  background: var(--gkr-component-neutral-hover);
+  border-color: var(--gkr-component-focus-ring);
+  color: var(--gkr-component-control-text);
+}
+
+html:root :is(.admin-table, .work-table, .reviews-table) thead th {
+  background: var(--gkr-component-table-header);
+  color: var(--gkr-component-control-text);
+  border-bottom: 1px solid var(--gkr-component-table-line);
+}
+
+html:root :is(.admin-table, .work-table) tbody tr:nth-child(odd) {
+  background: var(--gkr-component-table-odd);
+}
+
+html:root :is(.admin-table, .work-table) tbody tr:nth-child(even) {
+  background: var(--gkr-component-table-even);
+}
+
+html:root :is(.admin-table, .work-table) tbody td {
+  border-top-color: var(--gkr-component-table-line);
+  color: var(--gkr-component-control-text);
+}
+
+html:root :is(.reviews-table th, .reviews-table td) {
+  border-bottom-color: var(--gkr-component-table-line);
+  color: var(--gkr-component-control-text);
+}
+
+html:root :is(.work-status-completed, .ev-pill-ok, .ev-badge-smtp_ok, .presence-infra-pill.tag-ok, .block-candidate-status.status-open) {
+  background: var(--gkr-component-success-bg);
+  color: var(--gkr-component-success-text);
+}
+
+html:root :is(.work-status-in_review, .ev-pill-warn, .ev-badge-dns_only) {
+  background: var(--gkr-component-warning-bg);
+  color: var(--gkr-component-warning-text);
+}
+
+html:root :is(.ev-pill-bad, .ev-badge-no_mx, .ev-badge-invalid, .presence-infra-pill.tag-bad, .block-candidate-status.status-rejected, .admin-button.danger) {
+  background: var(--gkr-component-danger-bg);
+  color: var(--gkr-component-danger-text);
+}
+
+html:root :is(.work-status-active, .block-candidate-status.status-approved) {
+  background: var(--gkr-component-info-bg);
+  color: var(--gkr-component-info-text);
+}
+
+html:root :is(.work-status-unknown, .presence-infra-pill.tag-warn, .block-candidate-status.status-expired) {
+  background: var(--gkr-component-muted-bg);
+  color: var(--gkr-component-muted-text);
+}
+
+html:root .admin-toast {
+  background: var(--gkr-component-notice-bg);
+  color: var(--gkr-component-notice-text);
+}
+
+html:root .admin-toast.success {
+  background: var(--gkr-component-notice-success);
+}
+
+html:root .admin-toast.error {
+  background: var(--gkr-component-notice-error);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:root :is(.btn, .btn-primary, .btn-ghost, .admin-button, .login-btn, .temp-btn, .g-submit, .ev-btn, .work-action-card, .filter-link, .admin-toast) {
+    transition: none;
+  }
+
+  html:root :is(.ev-btn:hover, .work-action-card:hover) {
+    transform: none;
+  }
+}

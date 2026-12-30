@@ -1,0 +1,426 @@
+:root {
+  --gkr-vlog-brand: var(--color-main);
+  --gkr-vlog-brand-hover: var(--primary-700);
+  --gkr-vlog-brand-text: #fff;
+  --gkr-vlog-brand-accent: #a5f3fc;
+  --gkr-vlog-card-text: #e5e7eb;
+  --gkr-vlog-text: var(--text-strong);
+  --gkr-vlog-link: var(--color-sub);
+  --gkr-vlog-link-hover: #115e59;
+  --gkr-vlog-action: var(--color-sub);
+  --gkr-vlog-action-hover: #115e59;
+  --gkr-vlog-action-text: #fff;
+  --gkr-vlog-control-bg: var(--surface-0);
+  --gkr-vlog-control-text: var(--text-strong);
+  --gkr-vlog-control-muted: var(--text-muted);
+  --gkr-vlog-control-border: #788392;
+  --gkr-vlog-control-neutral: var(--surface-2);
+  --gkr-vlog-focus: var(--gkr-vlog-link);
+  --gkr-vlog-focus-shadow: 0 0 0 3px rgba(15,118,110,.18);
+  --gkr-vlog-control-scheme: light;
+  --gkr-vlog-notice-bg: var(--surface-0);
+  --gkr-vlog-notice-text: var(--text-strong);
+  --gkr-vlog-notice-muted: var(--text-muted);
+  --gkr-vlog-notice-success: #0f766e;
+  --gkr-vlog-notice-failure: #b91c1c;
+  --gkr-vlog-shared-toast-bg: #0f172a;
+  --gkr-vlog-shared-toast-text: #f2f6f8;
+  --gkr-vlog-radius: 12px;
+  --gkr-vlog-pill: 999px;
+  --gkr-vlog-motion: .18s ease;
+}
+
+html[data-theme="dark"] {
+  --gkr-vlog-link: #79d7ec;
+  --gkr-vlog-link-hover: #b5f0ff;
+  --gkr-vlog-action: #1fd4c1;
+  --gkr-vlog-action-hover: #4fdce9;
+  --gkr-vlog-action-text: #03040a;
+  --gkr-vlog-control-border: #708297;
+  --gkr-vlog-focus-shadow: 0 0 0 3px rgba(79,220,233,.22);
+  --gkr-vlog-control-scheme: dark;
+  --gkr-vlog-notice-success: #5eead4;
+  --gkr-vlog-notice-failure: #fca5a5;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    --gkr-vlog-link: #79d7ec;
+    --gkr-vlog-link-hover: #b5f0ff;
+    --gkr-vlog-action: #1fd4c1;
+    --gkr-vlog-action-hover: #4fdce9;
+    --gkr-vlog-action-text: #03040a;
+    --gkr-vlog-control-border: #708297;
+    --gkr-vlog-focus-shadow: 0 0 0 3px rgba(79,220,233,.22);
+    --gkr-vlog-control-scheme: dark;
+    --gkr-vlog-notice-success: #5eead4;
+    --gkr-vlog-notice-failure: #fca5a5;
+  }
+}
+
+html:root .about__card .about__title {
+  color: var(--gkr-vlog-brand-accent);
+}
+
+html:root .about__card .about__text {
+  color: var(--gkr-vlog-card-text);
+}
+
+html:root .about__card:hover .about__text {
+  color: var(--gkr-vlog-brand-text);
+}
+
+html:root #about,
+html:root #contact,
+html:root #about > div:first-child a,
+html:root #contact .contact__contacts,
+html:root #contact .contact__contacts th {
+  color: var(--gkr-vlog-text);
+}
+
+html:root #contact .contact__contacts a,
+html:root #contact .contact__contacts a .goicon__color_cont,
+html:root #contact .contact__back a,
+html:root #contact .contact__back a span,
+html:root #about > div:first-child a .goicon__color_cont {
+  color: var(--gkr-vlog-link);
+}
+
+html:root #about > div:first-child a:hover,
+html:root #contact .contact__contacts tr:hover th,
+html:root #contact .contact__contacts a:hover,
+html:root #contact .contact__back a:hover,
+html:root #contact .contact__back a:hover span {
+  color: var(--gkr-vlog-link-hover);
+}
+
+html:root .html-css__desc {
+  color: var(--gkr-vlog-text);
+}
+
+html:root .html-css__spec dd {
+  color: var(--gkr-vlog-link);
+}
+
+html:root .header .theme-toggle,
+html:root .header .header__nav-item a,
+html:root .header .header__homelink,
+html:root .footer a {
+  color: var(--gkr-vlog-brand-text);
+}
+
+html:root .header .theme-toggle,
+html:root .header .header__menu-btn {
+  border-radius: 50%;
+}
+
+html:root .header .theme-toggle:hover,
+html:root .header .header__menu-btn:hover,
+html:root #map-trigger:hover,
+html:root #map-trigger[aria-pressed="true"] {
+  background: var(--gkr-vlog-brand-hover);
+  color: var(--gkr-vlog-brand-accent);
+}
+
+html:root .header .header__nav-item a:hover,
+html:root .header .header__homelink:hover,
+html:root .footer a:hover {
+  color: var(--gkr-vlog-brand-accent);
+}
+
+html:root .theme-toggle .header__theme-icon {
+  animation: none;
+}
+
+html:root #contact .contact__tab label {
+  background: var(--gkr-vlog-control-bg);
+  border-color: var(--gkr-vlog-control-border);
+  color: var(--gkr-vlog-control-text);
+}
+
+html:root #contact .contact__tab label:hover,
+html:root #contact .contact__tab input[type="radio"]:checked + label {
+  background: var(--gkr-vlog-action);
+  border-color: var(--gkr-vlog-action);
+  color: var(--gkr-vlog-action-text);
+}
+
+html:root #contact .contact__tab input[type="radio"]:checked + label:hover {
+  background: var(--gkr-vlog-action-hover);
+  border-color: var(--gkr-vlog-action-hover);
+}
+
+html:root #contact .contact__tab input[type="radio"]:focus-visible + label {
+  outline: 2px solid var(--gkr-vlog-focus);
+  outline-offset: 2px;
+  position: relative;
+  z-index: 1;
+}
+
+html:root #contact .contact__leave textarea,
+html:root #contact .contact__leave input[type="email"],
+html:root #km-controls .km-input {
+  box-sizing: border-box;
+  background: var(--gkr-vlog-control-bg);
+  color: var(--gkr-vlog-control-text);
+  border: 1px solid var(--gkr-vlog-control-border);
+  box-shadow: none;
+  color-scheme: var(--gkr-vlog-control-scheme);
+  transition: border-color var(--gkr-vlog-motion), box-shadow var(--gkr-vlog-motion);
+}
+
+html:root #contact .contact__leave textarea {
+  padding: 10px 12px;
+}
+
+html:root #contact .contact__leave textarea::placeholder,
+html:root #contact .contact__leave input[type="email"]::placeholder {
+  color: var(--gkr-vlog-control-muted);
+  opacity: 1;
+}
+
+html:root #km-controls .km-input[readonly] {
+  background: var(--gkr-vlog-control-neutral);
+}
+
+html:root #contact .contact__leave textarea:focus,
+html:root #contact .contact__leave input[type="email"]:focus,
+html:root #km-controls .km-input:focus {
+  border: 1px solid var(--gkr-vlog-focus);
+  outline: none;
+  box-shadow: var(--gkr-vlog-focus-shadow);
+}
+
+html:root #contact .contact__leave button[type="submit"],
+html:root #km-controls .km-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gkr-vlog-action);
+  color: var(--gkr-vlog-action-text);
+  border: 1px solid var(--gkr-vlog-action);
+  border-radius: var(--gkr-vlog-radius);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.35;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 10px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--gkr-vlog-motion), border-color var(--gkr-vlog-motion);
+}
+
+html:root #contact .contact__leave button[type="submit"] {
+  min-height: 64px;
+  height: auto;
+}
+
+html:root #contact .contact__leave button[type="submit"] span {
+  color: inherit;
+  animation: none;
+}
+
+html:root #contact .contact__leave button[type="submit"]:hover:not(:disabled),
+html:root #km-controls .km-button:hover:not(:disabled) {
+  background: var(--gkr-vlog-action-hover);
+  border-color: var(--gkr-vlog-action-hover);
+  opacity: 1;
+}
+
+html:root #contact .contact__leave button[type="submit"]:disabled,
+html:root #km-controls .km-button:disabled {
+  background: var(--gkr-vlog-control-neutral);
+  color: var(--gkr-vlog-control-text);
+  border-color: var(--gkr-vlog-control-border);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+html:root #km-controls {
+  grid-template-columns: minmax(0,1fr) auto;
+}
+
+html:root #km-controls .km-input {
+  min-width: 0;
+}
+
+html:root #map-trigger {
+  background: var(--gkr-vlog-brand);
+  color: var(--gkr-vlog-brand-text);
+  border: 1px solid var(--gkr-vlog-brand-accent);
+  border-radius: var(--gkr-vlog-pill);
+  font: inherit;
+  min-height: 44px;
+  padding: 6px 16px;
+  transition: background-color var(--gkr-vlog-motion), color var(--gkr-vlog-motion);
+}
+
+html:root #map-trigger.map-frozen {
+  outline: 2px dashed var(--gkr-vlog-brand-accent);
+  outline-offset: -4px;
+}
+
+html:root #about a:focus-visible,
+html:root #contact a:focus-visible,
+html:root #contact .contact__leave button[type="submit"]:focus-visible,
+html:root #km-controls .km-button:focus-visible {
+  outline: 2px solid var(--gkr-vlog-focus);
+  outline-offset: 3px;
+}
+
+html:root .header a:focus-visible,
+html:root .header .theme-toggle:focus-visible,
+html:root .header .header__menu-btn:focus-visible,
+html:root .footer a:focus-visible,
+html:root #map-trigger:focus-visible {
+  outline: 2px solid var(--gkr-vlog-brand-accent);
+  outline-offset: -3px;
+}
+
+html:root .intro a:focus-visible {
+  outline: 2px solid var(--gkr-vlog-brand-accent);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px var(--primary-900);
+}
+
+html:root body[data-show-notice] .back-to-top:hover,
+html:root body[data-show-notice] .back-to-top:active {
+  background: var(--gkr-vlog-action);
+  border-color: var(--gkr-vlog-action);
+  color: var(--gkr-vlog-action-text);
+}
+
+html:root .toast-area > .toast {
+  display: block;
+  position: relative;
+  inset: auto;
+  min-width: min(240px,calc(100vw - 48px));
+  max-width: min(380px,calc(100vw - 48px));
+  background: var(--gkr-vlog-shared-toast-bg);
+  color: var(--gkr-vlog-shared-toast-text);
+}
+
+html:root .toast-area > .toast .toast__close {
+  position: static;
+  inset: auto;
+  border: 0;
+  border-radius: var(--gkr-vlog-radius);
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  color: inherit;
+  opacity: 1;
+}
+
+html:root .toast-area > .toast .toast__close:hover {
+  background: rgba(255,255,255,.14);
+}
+
+html:root .toast-area > .toast .toast__close:focus-visible {
+  outline: 2px solid var(--gkr-vlog-brand-accent);
+  outline-offset: -2px;
+}
+
+html:root #contact-toast {
+  display: none;
+  opacity: 0;
+  transform: none;
+  min-width: 0;
+  max-width: min(360px,calc(100vw - 32px));
+  background: transparent;
+  box-shadow: none;
+  --toast-accent-ok: var(--gkr-vlog-notice-success);
+  --toast-accent-fail: var(--gkr-vlog-notice-failure);
+}
+
+html:root #contact-toast.is-open {
+  display: block;
+  opacity: 1;
+}
+
+html:root #contact-toast .toast__inner {
+  background: var(--gkr-vlog-notice-bg);
+  border-color: var(--gkr-vlog-control-border);
+  color: var(--gkr-vlog-notice-text);
+}
+
+html:root #contact-toast .toast__title {
+  color: var(--gkr-vlog-notice-text);
+}
+
+html:root #contact-toast .toast__desc {
+  color: var(--gkr-vlog-notice-muted);
+}
+
+html:root #contact-toast .toast__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--gkr-vlog-control-border);
+  border-radius: 8px;
+  background: var(--gkr-vlog-control-neutral);
+  color: var(--gkr-vlog-control-text);
+  opacity: 1;
+}
+
+html:root #contact-toast .toast__close:hover {
+  background: var(--gkr-vlog-action);
+  border-color: var(--gkr-vlog-action);
+  color: var(--gkr-vlog-action-text);
+}
+
+html:root #contact-toast .toast__close:focus-visible {
+  outline: 2px solid var(--gkr-vlog-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  html:root #contact .contact__tab label {
+    box-sizing: border-box;
+    flex: 0 1 50%;
+    min-width: 0;
+    padding: .65em .75em;
+  }
+
+  html:root #contact .contact__contacts td {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --gkr-vlog-motion: 0s;
+  }
+
+  html:root .html-css__logo,
+  html:root .html-css__thumb::after,
+  html:root .toast-area .toast__progress::before {
+    animation: none;
+  }
+
+  html:root .about-s .about__card,
+  html:root .about:hover .about__card:not(:hover),
+  html:root .about-s:hover .about__card:not(:hover),
+  html:root .about-s .about__card:hover {
+    transition: none;
+    transform: none;
+  }
+
+  html:root .about-s .about__card::after,
+  html:root .about:hover .about__card:not(:hover)::after,
+  html:root .about-s:hover .about__card:not(:hover)::after {
+    display: none;
+  }
+
+  html:root .contact__slide-con,
+  html:root #km-backdrop,
+  html:root .km-backdrop,
+  html:root .toast-area > .toast,
+  html:root #contact-toast {
+    transition: none;
+  }
+}

@@ -1,0 +1,99 @@
+.profile-header-main {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+}
+
+.profile-header-avatar {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    gap: .5rem;
+}
+
+.profile-header-avatar-main {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    overflow: hidden;
+    border: var(--border-subtle);
+    border-radius: 50%;
+    background: var(--surface-1);
+}
+
+.profile-header-avatar-main .avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-header-avatar-main .avatar-icon,
+.profile-header-avatar-main .avatar-emoji {
+    width: 48px;
+    height: 48px;
+    font-size: 36px;
+}
+
+.profile-header-avatar-actions {
+    text-align: center;
+}
+
+.profile-header-avatar-actions .form-message:empty {
+    display: none;
+}
+
+.profile-header-avatar-actions .btn-ghost {
+    border: var(--border-subtle);
+    border-radius: var(--radius-pill);
+    padding: .35rem .75rem;
+    cursor: pointer;
+}
+
+.profile-header-text {
+    flex: 1 1 260px;
+    min-width: 0;
+}
+
+.profile-header-meta,
+.profile-header-roles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+}
+
+.profile-header-meta {
+    color: var(--text-muted);
+    font-size: .875rem;
+    overflow-wrap: anywhere;
+}
+
+.profile-header-email[hidden] {
+    display: none;
+}
+
+.profile-header-roles .role-badge,
+.profile-header-roles .verify-badge {
+    border: var(--border-subtle);
+    border-radius: var(--radius-pill);
+    padding: .2rem .5rem;
+    background: var(--surface-1);
+}
+
+.profile-header-roles .role-super {
+    background: var(--admin-super-bg);
+    border-color: var(--admin-super-border);
+}
+
+.profile-header-roles .role-admin {
+    background: var(--admin-admin-bg);
+    border-color: var(--admin-admin-border);
+}
+
+.profile-header-roles .verify-badge {
+    background: var(--admin-verified-bg);
+    border-color: var(--admin-verified-border);
+}

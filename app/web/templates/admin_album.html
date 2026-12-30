@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="{{ gkr_document_language|default('en') }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ "Album Admin"|gkr_document_t }}</title>
+  <meta property="og:locale" content="{{ gkr_locale|default('en_US') }}">
+  <script src="/static/js/theme-engine.js?v=20261230-theme4b"></script><script src="/static/js/theme-colors.js?v=20261230-theme4b"></script><link rel="stylesheet" href="/static/css/tokens.css?v=20261230-theme1a">
+  <link rel="stylesheet" href="/static/css/glitter_admin.css?v=2">
+  <link rel="stylesheet" href="/static/css/album/admin_album.css?v=2">
+{% if gkr_locale_active %}<link rel="stylesheet" href="/static/css/locale.css?v=7"><script src="/static/js/locale.js?v=2" defer></script>{% endif %}{% include "partials/back_to_top_assets.html" %}<link rel="stylesheet" href="/static/css/components.css?v=20261230-theme1b">{% include "partials/theme_settings_assets.html" %}<link rel="stylesheet" id="gkr-adaptive-theme-css" href="/static/css/theme-adaptive.css?v=20261230-theme4d"><script src="/static/js/theme-adaptive.js?v=20261230-theme4d"></script></head>
+<body>
+  <main class="admin-wrap">
+    <div class="locale-standalone-bar gkr-theme-settings-bar">{% include "partials/locale_selector.html" %}{% include "partials/theme_settings_button.html" %}</div><header class="admin-head">
+      <h1 class="admin-title">{{ "Album"|gkr_document_t }}</h1>
+      <nav class="admin-nav">
+        <a href="/admin/console/users">{{ "Users"|gkr_document_t }}</a>
+        <a href="/admin/console/audit">{{ "Audit"|gkr_document_t }}</a>
+        <a href="/admin/console/album" aria-current="page">{{ "Album"|gkr_document_t }}</a>
+      </nav>
+    </header>
+
+    <section class="panel">
+      <h2 class="panel-title">{{ "Create Album"|gkr_document_t }}</h2>
+      <form id="album-create-form" class="form-grid">
+        <label>
+          <span>{{ "Category"|gkr_document_t }}</span>
+          <select name="category" required>
+            <option value="photo">{{ "Photo"|gkr_document_t }}</option>
+            <option value="media">{{ "Media"|gkr_document_t }}</option>
+            <option value="project">{{ "Project"|gkr_document_t }}</option>
+            <option value="archive">{{ "Archive"|gkr_document_t }}</option>
+          </select>
+        </label>
+        <label>
+          <span>{{ "Slug"|gkr_document_t }}</span>
+          <input name="slug" type="text" required>
+        </label>
+        <label class="col-2">
+          <span>{{ "Title"|gkr_document_t }}</span>
+          <input name="title" type="text" required>
+        </label>
+        <label class="col-2">
+          <span>{{ "Description"|gkr_document_t }}</span>
+          <input name="description" type="text">
+        </label>
+        <label>
+          <span>{{ "Visibility"|gkr_document_t }}</span>
+          <select name="visibility" required>
+            <option value="public">{{ "Public"|gkr_document_t }}</option>
+            <option value="unlisted">{{ "Unlisted"|gkr_document_t }}</option>
+            <option value="private">{{ "Private"|gkr_document_t }}</option>
+          </select>
+        </label>
+        <div class="actions">
+          <button type="submit">{{ "Create"|gkr_document_t }}</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">{{ "Albums"|gkr_document_t }}</h2>
+        <button id="reload-albums" type="button">{{ "Reload"|gkr_document_t }}</button>
+      </div>
+      <div id="albums-list" class="albums-list"></div>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">{{ "Upload Item"|gkr_document_t }}</h2>
+      <form id="item-upload-form" class="form-grid" enctype="multipart/form-data">
+        <label>
+          <span>{{ "Album"|gkr_document_t }}</span>
+          <select name="album_id" id="upload-album-select" required></select>
+        </label>
+        <label>
+          <span>{{ "Kind"|gkr_document_t }}</span>
+          <select name="kind" required>
+            <option value="photo">{{ "Photo"|gkr_document_t }}</option>
+            <option value="video">{{ "Video"|gkr_document_t }}</option>
+            <option value="audio">{{ "Audio"|gkr_document_t }}</option>
+            <option value="file">{{ "File"|gkr_document_t }}</option>
+          </select>
+        </label>
+        <label class="col-2">
+          <span>{{ "Title"|gkr_document_t }}</span>
+          <input name="title" type="text">
+        </label>
+        <label class="col-2">
+          <span>{{ "Description"|gkr_document_t }}</span>
+          <input name="description" type="text">
+        </label>
+        <label>
+          <span>{{ "Sort"|gkr_document_t }}</span>
+          <input name="sort_order" type="number" value="0">
+        </label>
+        <label>
+          <span>{{ "Public"|gkr_document_t }}</span>
+          <select name="is_public" required>
+            <option value="1">{{ "Yes"|gkr_document_t }}</option>
+            <option value="0">{{ "No"|gkr_document_t }}</option>
+          </select>
+        </label>
+        <label class="col-2">
+          <span>{{ "File"|gkr_document_t }}</span>
+          <input name="file" type="file" required>
+        </label>
+        <div class="actions">
+          <button type="submit">{{ "Upload"|gkr_document_t }}</button>
+        </div>
+      </form>
+      <div id="upload-result" class="result" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+  {% include "partials/admin_locale.html" %}
+  <script src="/static/js/album/admin_album.js?v=2" defer></script>
+{% include "partials/back_to_top.html" %}{% with gkr_adaptive_enabled=true %}{% include "partials/theme_settings.html" %}{% endwith %}</body>
+</html>

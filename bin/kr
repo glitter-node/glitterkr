@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /volume1/glitter/glitterkr/venv/bin/python "$@"

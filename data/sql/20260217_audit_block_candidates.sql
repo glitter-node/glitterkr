@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS audit_block_candidates (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  ip_key VARCHAR(45) NOT NULL,
+  window_seconds INT NOT NULL,
+  event_types VARCHAR(255) NOT NULL,
+  hit_count INT NOT NULL,
+  first_seen_at DATETIME NOT NULL,
+  last_seen_at DATETIME NOT NULL,
+  score INT NOT NULL,
+  priority TINYINT NOT NULL DEFAULT 0,
+  status ENUM('open','approved','rejected','expired') NOT NULL DEFAULT 'open',
+  decided_by_user_id BIGINT UNSIGNED NULL,
+  decided_at DATETIME NULL,
+  note VARCHAR(255) NULL,
+  rule_key VARCHAR(200) NOT NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_abc_rule_status (rule_key, status),
+  KEY ix_abc_status_last_seen (status, last_seen_at),
+  KEY ix_abc_ip_status (ip_key, status),
+  KEY ix_abc_status_priority_last_seen (status, priority, last_seen_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

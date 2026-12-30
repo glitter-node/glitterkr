@@ -1,0 +1,1 @@
+(function(){function block(e){e.preventDefault()}function bindGuards(){document.addEventListener("contextmenu",block);document.addEventListener("dragstart",block);document.addEventListener("selectstart",block)}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",bindGuards)}else{bindGuards()}})();

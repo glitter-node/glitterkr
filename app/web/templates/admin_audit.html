@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}{{ "Audit Trail · glitter"|gkr_document_t }}{% endblock %}
+{% block meta_description %}{{ "Security and authentication audit trail for administrative review on glitter.kr."|gkr_document_t }}{% endblock %}
+{% block canonical_url %}https://glitter.kr/admin/audit{% endblock %}
+{% block og_title %}{{ "Audit Trail · glitter"|gkr_document_t }}{% endblock %}
+{% block og_description %}{{ "Admin audit trail for authentication events, security blocks, and administrative actions."|gkr_document_t }}{% endblock %}
+{% block og_url %}https://glitter.kr/admin/audit{% endblock %}
+{% block twitter_title %}{{ "Audit Trail · glitter"|gkr_document_t }}{% endblock %}
+{% block twitter_description %}{{ "Administrative audit trail for security and account events on glitter.kr."|gkr_document_t }}{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/glitter_admin.css?v=2">
+{% endblock %}
+{% block content %}
+<div class="admin-shell">
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar-brand">
+      <div class="admin-sidebar-logo">💎</div>
+      <div class="admin-sidebar-title">{{ "glitter console"|gkr_document_t }}</div>
+    </div>
+    <nav class="admin-sidebar-nav">
+      <a href="/admin/console/users" class="admin-nav-item"><span class="admin-nav-label">{{ "Users"|gkr_document_t }}</span></a>
+      <a href="/admin/audit" class="admin-nav-item admin-nav-item-active"><span class="admin-nav-label">{{ "Audit Log"|gkr_document_t }}</span></a>
+      <a href="/admin/audit/digest" class="admin-nav-item"><span class="admin-nav-label">{{ "Audit Digest"|gkr_document_t }}</span></a>
+      <a href="/admin/audit/block-candidates" class="admin-nav-item"><span class="admin-nav-label">{{ "Block Candidates"|gkr_document_t }}</span></a>
+      <a href="/admin/console/presence" class="admin-nav-item"><span class="admin-nav-label">{{ "Presence"|gkr_document_t }}</span></a>
+      <a href="/admin/console/guest-requests" class="admin-nav-item"><span class="admin-nav-label">{{ "Guest Requests"|gkr_document_t }}</span></a>
+    </nav>
+    <div class="admin-sidebar-footer">
+      <div id="admin-current-email" class="admin-current-email"></div>
+      <button id="admin-logout" type="button" class="admin-button ghost small">{{ "Logout"|gkr_document_t }}</button>
+    </div>
+  </aside>
+  <main class="admin-main">
+    <header class="admin-main-header">
+      <div>
+        <h1 class="admin-main-title">{{ "Audit Trail"|gkr_document_t }}</h1>
+        <p class="admin-main-subtitle">{{ "Most recent 500 events"|gkr_document_t }}</p>
+      </div>
+    </header>
+    <section class="admin-toolbar">
+      <form class="audit-filter-form" method="get" action="/admin/audit">
+        <label class="admin-field-inline">
+          <span class="admin-label">{{ "Event Type"|gkr_document_t }}</span>
+          <select name="event_type">
+            <option value="">{{ "All"|gkr_document_t }}</option>
+            {% for name in event_types %}
+            <option value="{{ name }}" {% if filters.event_type == name %}selected{% endif %}>{{ name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label class="admin-field-inline">
+          <span class="admin-label">{{ "User ID"|gkr_document_t }}</span>
+          <input type="text" name="user_id" value="{{ filters.user_id }}" autocomplete="off">
+        </label>
+        <label class="admin-field-inline">
+          <span class="admin-label">IP</span>
+          <input type="text" name="ip" value="{{ filters.ip }}" autocomplete="off">
+        </label>
+        <button type="submit" class="admin-button ghost">{{ "Apply"|gkr_document_t }}</button>
+        <a href="/admin/audit" class="admin-button ghost">{{ "Reset"|gkr_document_t }}</a>
+      </form>
+    </section>
+    <section class="admin-table-wrap">
+      <table class="admin-table" id="audit-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>{{ "Event"|gkr_document_t }}</th>
+            <th>{{ "User"|gkr_document_t }}</th>
+            <th>IP</th>
+            <th>{{ "Method"|gkr_document_t }}</th>
+            <th>{{ "Path"|gkr_document_t }}</th>
+            <th>{{ "Status"|gkr_document_t }}</th>
+            <th>{{ "At"|gkr_document_t }}</th>
+            <th>{{ "Detail"|gkr_document_t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+          <tr>
+            <td>{{ row.id }}</td>
+            <td>{{ row.event_type }}</td>
+            <td>{{ row.user_id if row.user_id is not none else "" }}</td>
+            <td>{{ row.ip or "" }}</td>
+            <td>{{ row.method or "" }}</td>
+            <td>{{ row.path or "" }}</td>
+            <td>{{ row.status_code if row.status_code is not none else "" }}</td>
+            <td>{{ row.created_at.strftime("%Y-%m-%d %H:%M:%S") if row.created_at else "" }}</td>
+            <td><button type="button" class="admin-button ghost small audit-detail-toggle" aria-expanded="false">{{ "View"|gkr_document_t }}</button></td>
+          </tr>
+          <tr class="audit-detail-row u-hidden">
+            <td colspan="9"><pre class="audit-detail-json">{{ row.detail_json }}</pre></td>
+          </tr>
+          {% endfor %}
+          {% if rows|length == 0 %}
+          <tr>
+            <td colspan="9">{{ "No events found"|gkr_document_t }}</td>
+          </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+{% include "partials/admin_locale.html" %}<script src="{{ request.url_for('static', path='js/admin_shell.min.js') }}"></script>
+<script src="{{ request.url_for('static', path='js/admin_audit.js') }}?v=2"></script>
+{% endblock %}

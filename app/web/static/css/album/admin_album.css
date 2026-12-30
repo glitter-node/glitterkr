@@ -1,0 +1,23 @@
+.admin-wrap{max-width:1100px;margin:0 auto;padding:24px}
+.admin-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.admin-title{font-size:22px;margin:0}
+.admin-nav{display:flex;gap:12px;flex-wrap:wrap}
+.admin-nav a{text-decoration:none}
+.panel{border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:16px;margin:14px 0}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.panel-title{margin:0 0 10px 0;font-size:16px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form-grid label{display:flex;flex-direction:column;gap:6px}
+.form-grid input,.form-grid select{padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:transparent;color:inherit}
+.col-2{grid-column:1/-1}
+.actions{grid-column:1/-1;display:flex;justify-content:flex-end}
+.actions button{padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:transparent;color:inherit;cursor:pointer}
+.albums-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.album-card{border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.album-card-title{font-weight:600}
+.album-card-meta{opacity:.75;font-size:12px}
+.album-card-actions{display:flex;gap:8px;flex-wrap:wrap}
+.album-card-actions button{padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:transparent;color:inherit;cursor:pointer}
+.result{margin-top:10px;opacity:.9}
+
+.admin-wrap .album-card,.admin-wrap .form-grid label{min-width:0;overflow-wrap:anywhere}.admin-wrap .form-grid input,.admin-wrap .form-grid select{min-width:0;max-width:100%}.admin-wrap .admin-head,.admin-wrap .panel-head{flex-wrap:wrap}.admin-wrap .result{overflow-wrap:anywhere}@media(max-width:800px){.admin-wrap .albums-list{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.admin-wrap{padding:16px}.admin-wrap .albums-list,.admin-wrap .form-grid{grid-template-columns:minmax(0,1fr)}}
