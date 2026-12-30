@@ -32,3 +32,53 @@
         max-inline-size: 100%;
     }
 }
+
+.app-header .nav-utilities {
+    display: contents;
+}
+
+@media (min-width: 1025px) {
+    .app-header .nav-utilities {
+        display: inline-flex;
+        align-items: center;
+        flex: 0 0 auto;
+        gap: var(--space-2, 8px);
+    }
+
+    .app-header .app-header-inner .nav-right {
+        gap: var(--space-4, 16px);
+    }
+}
+
+.app-header .brand-mark {
+    transform-origin: center;
+}
+
+.app-header .brand-mark:hover .brand-logo {
+    box-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .app-header .brand-mark {
+        transition: transform 180ms ease-out;
+    }
+
+    .app-header .brand-mark .brand-logo {
+        transition: box-shadow 180ms ease-out;
+    }
+
+    .app-header .brand-mark:hover {
+        transform: translateY(-2px) scale(1.05);
+    }
+
+    .app-header .brand-mark:hover .brand-logo {
+        box-shadow: var(--shadow-sm);
+    }
+}
+
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+    .app-header .brand-mark,
+    .app-header .brand-mark .brand-logo {
+        transition: none;
+    }
+}

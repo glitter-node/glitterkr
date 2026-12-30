@@ -51,6 +51,7 @@ from app.core.auth.public import (
 from app.core.eventing import EventIngestRequest, enqueue_event
 from app.core.ip_resolver import get_client_ip
 from app.core.mailer import password_reset_email_html
+from app.core.mail_content import mail_language, mail_subject
 from app.core.public import (
     EmailVerification,
     RefreshToken,
@@ -233,8 +234,9 @@ async def register(
     base_url = _base_url()
     verify_url = f"{base_url}/auth/verify?token={token}"
     try:
-        html = verification_email_html(verify_url, user.user_email)
-        await send_email(to=user.user_email, subject="Verify your email", html=html)
+        language = mail_language(request)
+        html = verification_email_html(verify_url, user.user_email, language=language)
+        await send_email(to=user.user_email, subject=mail_subject("verification", language), html=html)
     except Exception:
         logger.exception("Failed to send verification email")
     return RegisterResponse(
@@ -342,8 +344,9 @@ async def resend_verification(
 
     base_url = _base_url()
     verify_url = f"{base_url}/auth/verify?token={token}"
-    html = verification_email_html(verify_url, user.user_email)
-    await send_email(to=user.user_email, subject="Verify your email", html=html)
+    language = mail_language(request)
+    html = verification_email_html(verify_url, user.user_email, language=language)
+    await send_email(to=user.user_email, subject=mail_subject("verification", language), html=html)
     return {"ok": True}
 
 
@@ -589,9 +592,10 @@ async def password_reset_request(
     db.commit()
     base_url = _base_url()
     reset_url = f"{base_url}/reset-password?token={token}"
-    html = password_reset_email_html(reset_url, user.user_email)
+    language = mail_language(request)
+    html = password_reset_email_html(reset_url, user.user_email, language=language)
     try:
-        await send_email(to=user.user_email, subject="Reset your password", html=html)
+        await send_email(to=user.user_email, subject=mail_subject("password_reset", language), html=html)
     except Exception:
         logger.warning("Password reset email delivery failed")
     return {"ok": True}

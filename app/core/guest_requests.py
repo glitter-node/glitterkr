@@ -11,7 +11,8 @@ from sqlalchemy.orm import Session
 
 from app.core.audit import log_audit_event
 from app.core.mailer import guest_request_approved_email_html, send_email
-from app.core.models import GuestServiceRequest
+from app.core.models import GuestServiceRequest, GuestServiceRequestEvent
+from app.core.mail_content import mail_subject, submitted_mail_language, validate_action_url
 
 
 def _clean_opt(value: str | None) -> str | None:
@@ -241,6 +242,16 @@ async def approve_guest_request(
         raise HTTPException(status_code=404, detail="Request not found")
 
     if rec.status != "approved":
+        if approve_url:
+            try:
+                validate_action_url(approve_url)
+            except ValueError as exc:
+                raise HTTPException(status_code=422, detail="Invalid approval URL") from exc
+        event = db.query(GuestServiceRequestEvent).filter(
+            GuestServiceRequestEvent.request_no == rec.no,
+            GuestServiceRequestEvent.event_type == "submitted",
+        ).order_by(GuestServiceRequestEvent.no.asc()).first()
+        language = submitted_mail_language(event.payload_json if event else None)
         rec.status = "approved"
         db.add(rec)
         db.commit()
@@ -253,30 +264,13 @@ async def approve_guest_request(
             detail={"action": "guest_request_approve", "target_no": no},
         )
 
-        html = None
-        if approve_url:
-            try:
-                html = guest_request_approved_email_html(
-                    rec,
-                    approve_url=approve_url or "",
-                    display_name=rec.requester_name or "",
-                    admin_user_id=getattr(admin_user, "user_id", "") or "",
-                )
-            except TypeError:
-                html = guest_request_approved_email_html(rec)
-        else:
-            try:
-                html = guest_request_approved_email_html(rec)
-            except TypeError:
-                html = guest_request_approved_email_html(
-                    approve_url="",
-                    display_name=rec.requester_name or "",
-                    admin_user_id=getattr(admin_user, "user_id", "") or "",
-                )
-
-        subject = f"Guest request approved · {rec.ticket_no}" if rec.ticket_no else "Your guest service request was approved"
-        if html:
-            await send_email(to=rec.email, subject=subject, html=html)
+        html = guest_request_approved_email_html(
+            rec, approve_url=approve_url or "", display_name=rec.requester_name or "",
+            admin_user_id=(getattr(admin_user, "user_id", "") or "") if approve_url else "",
+            language=language,
+        )
+        subject = mail_subject("guest_approved", language, rec.ticket_no)
+        await send_email(to=rec.email, subject=subject, html=html)
 
     return _to_detail(rec)
 

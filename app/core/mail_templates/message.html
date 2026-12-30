@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="{{ language }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<style>
+{% include "email.css" %}
+</style>
+</head>
+<body bgcolor="#f3f5f5">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+<tr><td align="center">
+<table role="presentation" class="card" width="100%" cellspacing="0" cellpadding="24" bgcolor="#ffffff">
+<tr><td class="brand" bgcolor="#eef3f2"><div class="brand-content">GLITTER.KR</div></td></tr>
+<tr><td class="content">
+<h1>{{ title }}</h1>
+{% if intro %}<p>{{ intro }}</p>{% endif %}
+{% if rows %}
+<table class="details" width="100%" cellspacing="0" cellpadding="8">
+{% for label, value in rows %}<tr><th scope="row" align="left"><span class="field">{{ label }}</span></th><td><span class="field">{{ value }}</span></td></tr>{% endfor %}
+</table>
+{% endif %}
+{% if action %}
+<table role="presentation" width="100%" cellspacing="0" cellpadding="12" class="action"><tr><td bgcolor="#eef3f2" align="center"><a href="{{ action[1] }}">{{ action[0] }}</a></td></tr></table>
+<p class="fallback">{{ fallback }}</p><p class="url"><a href="{{ action[1] }}">{{ action[1] }}</a></p>
+{% endif %}
+{% if message %}<h2>{{ message_label }}</h2><p class="message">{{ message }}</p>{% endif %}
+{% if section_title %}<h2>{{ section_title }}</h2>{% endif %}
+{% for heading, entries in sections %}
+<h3>{{ heading }}</h3>
+<table class="details" width="100%" cellspacing="0" cellpadding="8">
+{% for label, value in entries %}<tr><th scope="row" align="left"><span class="field">{{ label }}</span></th><td><span class="field">{{ value }}</span></td></tr>{% endfor %}
+</table>
+{% endfor %}
+{% if notices %}<div class="notice">{% for notice in notices %}<p>{{ notice }}</p>{% endfor %}</div>{% endif %}
+</td></tr>
+<tr><td class="footer" bgcolor="#eef3f2" align="center"><div class="footer-content">Glitter.kr · <a href="https://glitter.kr/">https://glitter.kr/</a></div></td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>

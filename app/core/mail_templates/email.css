@@ -1,0 +1,33 @@
+body { margin:0; padding:24px 12px; background:#f3f5f5; color:#202d35; font-family:Arial,"Noto Sans",sans-serif; font-size:16px; line-height:1.6; }
+.card { width:100%; max-width:640px; border:1px solid #d8e2e1; border-radius:12px; overflow:hidden; background:#fff; }
+.card td.brand { padding:0 !important; background:#416f6d; color:#fff; font-size:18px; font-weight:bold; letter-spacing:1px; }
+.card .brand-content { padding:20px 24px !important; line-height:24px; }
+.card td.content { padding:24px !important; overflow-wrap:anywhere; word-break:break-word; }
+.card h1 { font-size:24px; line-height:1.35; margin:0 0 16px; overflow-wrap:anywhere; }
+.card h2 { font-size:19px; margin:24px 0 8px; }
+.card h3 { font-size:16px; margin:18px 0 6px; }
+.card p { margin:0 0 14px; }
+.details { border-collapse:collapse; table-layout:fixed; margin:12px 0; }
+.details th { width:34%; background:#eef3f2; }
+.card .details th,.card .details td { padding:0 !important; border:1px solid #d8e2e1; vertical-align:top; overflow-wrap:anywhere; white-space:pre-wrap; }
+.card .details .field { display:block !important; padding:10px 12px !important; white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; }
+.card .action { width:100%; margin:24px 0 16px; }
+.card .action td { padding:0 !important; background:#416f6d; border-radius:8px; }
+.card .action a { display:block !important; padding:12px 24px !important; color:#fff !important; font-weight:bold; line-height:24px; text-align:center; text-decoration:none !important; overflow-wrap:anywhere; }
+.card .fallback,.card .url { font-size:13px; color:#41535b; }
+.card .url,.card .url a { overflow-wrap:anywhere; word-break:break-all; }
+.card .url a { color:#365e5b !important; text-decoration:underline; }
+.card .notice { margin:20px 0 0; padding:14px; background:#edf3f2; border-left:3px solid #416f6d; }
+.card .notice p:last-child { margin-bottom:0; }
+.card .message { white-space:pre-wrap; overflow-wrap:anywhere; background:#eef3f2; padding:12px; }
+.card td.footer { padding:0 !important; background:#eef3f2; color:#41535b; font-size:13px; text-align:center; }
+.card .footer-content { padding:16px 24px !important; line-height:20px; }
+.card .footer a { color:#365e5b !important; }
+@media (max-width:480px) {
+  body { padding:8px; }
+  .card td.content { padding:16px !important; }
+  .card .brand-content { padding:16px !important; }
+  .card .footer-content { padding:12px 16px !important; }
+  .card .details .field { padding:8px !important; }
+  .card h1 { font-size:21px; }
+}

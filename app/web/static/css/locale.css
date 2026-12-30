@@ -114,6 +114,44 @@ html[lang="ko"] .admin-table.admin-table-compact.ecosystem-table tbody td:nth-ch
 }
 
 @media (min-width: 1025px) {
+    .locale-form select {
+        field-sizing: content;
+        min-inline-size: 0;
+        max-inline-size: 16rem;
+        padding-inline: 24px;
+        text-align: center;
+        text-align-last: center;
+    }
+
+    .locale-form select option {
+        text-align: start;
+        text-align-last: start;
+    }
+
+    @supports not (field-sizing: content) {
+        .locale-form {
+            display: inline-grid;
+        }
+
+        .locale-form::before {
+            content: attr(data-selected-label);
+            visibility: hidden;
+            box-sizing: border-box;
+            min-height: 32px;
+            max-inline-size: 16rem;
+            padding: 6px 24px;
+            border: var(--border-subtle);
+            font: inherit;
+        }
+
+        .locale-form select {
+            position: absolute;
+            inset: 0;
+            inline-size: 100%;
+            block-size: 100%;
+        }
+    }
+
     .app-header-localized .nav-right {
         flex-shrink: 1;
         gap: 0.5rem;

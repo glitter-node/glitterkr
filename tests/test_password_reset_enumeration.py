@@ -113,6 +113,26 @@ class PasswordResetEnumerationTests(unittest.TestCase):
         self.assertIn("https://example.com/reset-password?token=test-reset-token", mail["html"])
         self.assertIn("one hour", mail["html"])
 
+    def test_password_reset_localized_mail_preserves_generic_response(self):
+        with patch("app.core.localization.enabled", return_value=True):
+            for user in (None, _User(False), _User(True)):
+                auth.send_email.reset_mock()
+                with _build_client(_ResetDb(user)) as client:
+                    response = client.post(
+                        "/auth/password_reset_request",
+                        json={"email": "member@example.com"},
+                        headers={"Accept-Language": "en", "Cookie": "gkr_locale=ko"},
+                    )
+                self.assert_generic(response)
+                if user is not None and user.is_active:
+                    auth.send_email.assert_awaited_once()
+                    mail = auth.send_email.call_args.kwargs
+                    self.assertEqual(mail["subject"], "비밀번호 재설정")
+                    self.assertIn('lang="ko"', mail["html"])
+                    self.assertIn("https://example.com/reset-password?token=test-reset-token", mail["html"])
+                else:
+                    auth.send_email.assert_not_awaited()
+
     def test_smtp_failure_does_not_expose_membership(self):
         auth.send_email.side_effect = RuntimeError("SMTP unavailable")
         db, response = self.request_reset(_User(True), "member@example.com")

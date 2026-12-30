@@ -40,6 +40,7 @@ from app.core.g7_signing import load_g7_signing_public_key
 from app.core.ip_lookup import lookup_ip
 from app.core.ip_resolver import get_client_ip
 from app.core.localization import LocalizedTemplates
+from app.core.mail_content import OPERATOR_LANGUAGE, mail_language, mail_subject
 from app.core.mailer import (
     guest_request_submitted_email_html,
     send_email,
@@ -650,11 +651,11 @@ async def _handle_vlog_contact(request: Request, message: str, website: str):
         "timestamp": _now_utc().isoformat(),
     }
 
-    html = vlog_message_email_html(text, meta)
+    html = vlog_message_email_html(text, meta, language=OPERATOR_LANGUAGE)
 
     await send_email(
         to="gim@glitter.kr",
-        subject="Vlog message: glitter.kr",
+        subject=mail_subject("vlog_message", OPERATOR_LANGUAGE),
         html=html,
         use_sender_account=False,
     )
@@ -1503,7 +1504,9 @@ async def guest_service_request_submit(
         )
         db.add(row)
 
+    language = mail_language(request)
     payload = {
+        "mail_language": language,
         "request": {
             "no": rec.no,
             "ticket_no": rec.ticket_no,
@@ -1524,7 +1527,7 @@ async def guest_service_request_submit(
         event_type="submitted",
         payload_json=json.dumps(payload, ensure_ascii=False, separators=(",", ":")),
         template_key="email_guest_request_submitted",
-        template_version="v1",
+        template_version="v2",
     )
     db.add(ev)
 
@@ -1533,7 +1536,7 @@ async def guest_service_request_submit(
         event=ev,
         kind="guest_request_submitted",
         to_email=rec.email,
-        subject="Request submitted",
+        subject=mail_subject("guest_submitted", language),
         body_html="",
         status="queued",
     )
@@ -1541,7 +1544,7 @@ async def guest_service_request_submit(
 
     db.commit()
 
-    html = guest_request_submitted_email_html(ticket_no, temp_email)
+    html = guest_request_submitted_email_html(ticket_no, temp_email, language=language)
     email_row.body_html = html
     email_row.status = "sending"
     db.add(email_row)

@@ -19,6 +19,7 @@ from app.core.auth.public import (
 )
 from app.core.auth.token_hash import token_hash
 from app.core.ip_resolver import get_client_ip
+from app.core.mail_content import mail_language, mail_subject
 from app.core.public import TempAccess, User, get_db, send_email, temp_access_email_html
 from app.core.security.rate_limit import client_ip, enforce, public_post_rate_limit
 from app.core.settings import settings
@@ -75,8 +76,9 @@ async def temp_request(payload: TempAccessRequest, request: Request, db: Session
     db.commit()
     base_url = _base_url()
     verify_url = f"{base_url}/auth/temp_verify?token={token}"
-    html = temp_access_email_html(verify_url, email_norm)
-    await send_email(to=email_norm, subject="Temporary access approval", html=html)
+    language = mail_language(request)
+    html = temp_access_email_html(verify_url, email_norm, language=language)
+    await send_email(to=email_norm, subject=mail_subject("temporary_access", language), html=html)
     return {"ok": True}
 
 @router.get("/temp_verify")

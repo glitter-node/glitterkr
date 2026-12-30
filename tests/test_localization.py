@@ -419,16 +419,23 @@ class LocaleRenderingTests(unittest.TestCase):
                 header = text.split(f'<header class="app-header app-header-localized" lang="{language}">', 1)[1].split("</header>", 1)[0]
                 right = header.split('<div class="nav-right">', 1)[1]
                 nav_tag = '<nav class="nav-links" data-nav-menu>'
-                self.assertTrue(right.startswith('<form class="locale-form"'))
-                self.assertIn('</form>' + nav_tag + '<a href="/" class="nav-link active"', right)
+                self.assertTrue(right.startswith('<div class="nav-utilities"><form class="locale-form"'))
+                utilities, navigation = right.split(nav_tag, 1)
+                self.assertIn('</form><button', utilities)
+                self.assertEqual(utilities.count("data-gkr-theme-settings-open"), 1)
+                self.assertLess(utilities.index("</form>"), utilities.index("data-gkr-theme-settings-open"))
+                self.assertTrue(utilities.endswith("</div>"))
+                self.assertTrue(navigation.startswith('<a href="/" class="nav-link active"'))
+                self.assertNotIn("data-gkr-theme-settings-open", navigation)
                 nav = right.split(nav_tag, 1)[1].split("</nav>", 1)[0]
                 self.assertNotIn('class="locale-form"', nav)
                 self.assertNotIn('class="locale-form"', text.split("</header>", 1)[1])
-                self.assertIn('/static/css/locale.css?v=7', text)
+                self.assertIn('/static/css/locale.css?v=8', text)
                 self.assertIn('/static/js/locale.js?v=2', text)
                 form = right.split('<form class="locale-form"', 1)[1].split("</form>", 1)[0]
                 self.assertIn('<span class="locale-compact" aria-hidden="true">', form)
                 self.assertIn(f'<span class="locale-code">{language.upper()}</span>', form)
+                self.assertIn('data-selected-label=', form)
                 self.assertEqual(form.count('<select'), 1)
                 self.assertEqual(text.count('id="gkr-language"'), 1)
                 self.assertIn('aria-label=', form)
@@ -540,7 +547,7 @@ class LocaleRenderingTests(unittest.TestCase):
         ))
         self.assertIn(f'<span class="locale-code">{language.upper()}</span>', response.text)
         self.assertIn(f'class="locale-form" method="get" lang="{language}"', response.text)
-        self.assertIn('/static/css/locale.css?v=7', response.text)
+        self.assertIn('/static/css/locale.css?v=8', response.text)
         self.assertIn('/static/js/locale.js?v=2', response.text)
         if not standalone:
             self.assertIn(f'<header class="app-header app-header-localized" lang="{language}">', response.text)
@@ -892,7 +899,7 @@ class LocaleRenderingTests(unittest.TestCase):
         self.assertIn('/static/js/album/album.js', response.text)
         self.assertEqual(response.text.count('class="locale-form"'), 1)
         self.assertIn(f'method="get" lang="{language}"', response.text)
-        self.assertIn('/static/css/locale.css?v=7', response.text)
+        self.assertIn('/static/css/locale.css?v=8', response.text)
         self.assertIn('/static/js/locale.js?v=2', response.text)
 
     def test_album_documents_all_languages(self):
@@ -1050,6 +1057,9 @@ class LocaleRenderingTests(unittest.TestCase):
 
     def test_localized_mobile_menu_assets(self):
         css = (TEMPLATE_DIR.parent / "static" / "css" / "locale.css").read_text()
+        desktop = css.split("@media (min-width: 1025px)", 1)[1].split("@media (max-width: 1024px)", 1)[0]
+        for rule in ("field-sizing: content;", "padding-inline: 24px;", "text-align: center;", "text-align-last: center;", "@supports not (field-sizing: content)", "content: attr(data-selected-label);"):
+            self.assertIn(rule, desktop)
         mobile = css.split("@media (max-width: 1024px)", 1)[1].split("@media (max-width: 360px)", 1)[0]
         self.assertIn("overflow-y: auto;", mobile)
         self.assertIn("overscroll-behavior: contain;", mobile)
@@ -1058,7 +1068,8 @@ class LocaleRenderingTests(unittest.TestCase):
         for name in self.templates.env.list_templates(extensions=["html"]):
             source, _, _ = self.templates.env.loader.get_source(self.templates.env, name)
             if "/static/css/locale.css" in source:
-                self.assertIn("/static/css/locale.css?v=7", source, name)
+                self.assertIn("/static/css/locale.css?v=8", source, name)
+                self.assertNotIn("/static/css/locale.css?v=7", source, name)
                 self.assertNotIn("/static/css/locale.css?v=6", source, name)
 
     def test_locale_catalog_rejects_placeholder_mismatch(self):
