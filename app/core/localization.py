@@ -46,7 +46,7 @@ _FULLY_LOCALIZED = frozenset({
     "admin_users.html", "admin_audit.html", "admin_audit_digest.html",
     "admin_block_candidates.html", "admin_block_candidate_detail.html",
     "admin_presence.html", "admin_guest_requests.html", "admin_guest_request_detail.html",
-    "admin_album.html", "email_verifier.html", "partials/email_verifier_result.html",
+    "admin_album.html", "email_verifier.html", "hwi_about.html", "vlog.html", "partials/email_verifier_result.html",
 })
 _SHARED_SHELL = frozenset({
     "index.html", "admin_audit.html", "admin_audit_digest.html",
@@ -60,7 +60,7 @@ _SHARED_SHELL = frozenset({
     "work_new_request.html", "work_reviews.html",
     "album/album_index.html", "album/album_category.html", "album/album_detail.html",
     "album/album_photobook.html", "admin_album.html", "email_verifier.html",
-    "partials/email_verifier_result.html",
+    "hwi_about.html", "vlog.html", "partials/email_verifier_result.html",
 })
 
 

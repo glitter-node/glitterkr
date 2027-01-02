@@ -343,6 +343,16 @@
     {
       "type": "http",
       "method": "GET",
+      "path": "/data/Media/Videos/Glitter/Glitter_Show.mp4"
+    },
+    {
+      "type": "http",
+      "method": "HEAD",
+      "path": "/data/Media/Videos/Glitter/Glitter_Show.mp4"
+    },
+    {
+      "type": "http",
+      "method": "GET",
       "path": "/email_verifier/"
     },
     {
@@ -369,6 +379,11 @@
       "type": "http",
       "method": "GET",
       "path": "/health"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/hwi/about/"
     },
     {
       "type": "http",
@@ -439,6 +454,11 @@
       "type": "http",
       "method": "GET",
       "path": "/sitemap.xml"
+    },
+    {
+      "type": "http",
+      "method": "GET",
+      "path": "/static/gimg/profile.png"
     },
     {
       "type": "http",

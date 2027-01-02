@@ -341,14 +341,14 @@ class LocaleNegotiationTests(unittest.TestCase):
     def test_locale_order_and_portuguese_catalog(self):
         self.assertEqual(tuple(loc.LOCALES), ("en", "ko", "ja", "zh-CN", "zh-TW", "es", "de", "fr", "pt", "ru"))
         self.assertEqual(loc.LOCALES["pt"], ("pt_BR", "Português"))
-        self.assertEqual(len(loc.catalog("pt")), 1033)
+        self.assertEqual(len(loc.catalog("pt")), 1079)
         self.assertEqual(loc.catalog("pt")["Home"], "Início")
         self.assertEqual(loc.catalog("pt")["Change Password"], "Alterar senha")
         self.assertEqual(sum(value.count("ns1–ns4") for value in loc.catalog("pt").values()), 4)
 
     def test_russian_catalog(self):
         self.assertEqual(loc.LOCALES["ru"], ("ru_RU", "Русский"))
-        self.assertEqual(len(loc.catalog("ru")), 1033)
+        self.assertEqual(len(loc.catalog("ru")), 1079)
         self.assertEqual(loc.catalog("ru")["Home"], "Главная")
         self.assertEqual(loc.catalog("ru")["Change Password"], "Изменить пароль")
         self.assertEqual(sum(value.count("ns1–ns4") for value in loc.catalog("ru").values()), 4)
@@ -509,11 +509,39 @@ class LocaleRenderingTests(unittest.TestCase):
         self.assert_localized_page(response, "ko", "/g7-signing-key", "G7 Package Signing")
         response = self.client.get("/vlog", headers={"Accept-Language": "ko"})
         self.assertEqual(response.status_code, 200)
-        self.assertNotIn('class="locale-form"', response.text)
-        self.assertNotIn("content-language", response.headers)
+        self.assert_localized_page(response, "ko", "/vlog", "Glitter Gim · Lifestyle Vlog")
         response = self.client.get("/api/test", headers={"Accept-Language": "ja"})
         self.assertEqual(response.json(), {"message": "English"})
         self.assertNotIn("content-language", response.headers)
+
+    def test_vlog_all_languages_and_shared_components(self):
+        for language in loc.LOCALES:
+            with self.subTest(language=language):
+                result = self.client.get("/vlog", params={"lang": language, "sent": "1"})
+                self.assert_localized_page(result, language, "/vlog", "Glitter Gim · Lifestyle Vlog")
+                rendered = html.unescape(result.text)
+                for key in ("Glitter's lifestyle", "Connect to Glitter", "Manager information",
+                            "Your message has been sent.", "Failed to load Kakao Map.",
+                            "View original image", "Send a message to Glitter"):
+                    self.assertIn(loc.catalog(language)[key], rendered)
+                for marker in ('id="gkr-language"', 'id="login-modal"', 'id="location-trigger"',
+                               'action="/send_message"', 'name="website"', 'href="/hwi/about/"',
+                               'id="km-first-load"', 'id="kakao-map-section"', 'id="vlog-notice"'):
+                    self.assertIn(marker, rendered)
+                self.assertNotIn("/static/css/vlog/glitter.css", rendered)
+                self.assertNotIn("/static/js/vlog/theme-toggle.js", rendered)
+                self.assertEqual(rendered.count("<main "), 1)
+                self.assertEqual(rendered.count('id="gkr-language"'), 1)
+                self.assertEqual(rendered.count('id="kakao-map-section"'), 1)
+                failure = self.client.get("/vlog", params={"lang": language, "sent": "0"})
+                self.assertIn(loc.catalog(language)["Message could not be sent."], html.unescape(failure.text))
+        self.client.get("/vlog?lang=ja")
+        self.assertEqual(self.client.get("/").headers["content-language"], "ja")
+        self.assertEqual(self.client.get("/vlog?lang=auto", headers={"Accept-Language": "ko"}).headers["content-language"], "ko")
+        with patch.dict(os.environ, {"GKR_LOCALE_ENABLED": "0"}):
+            result = self.client.get("/vlog?lang=ja")
+            self.assertIn('<html lang="en">', result.text)
+            self.assertNotIn('id="gkr-language"', result.text)
 
     def test_invalid_catalog_falls_back(self):
         with TemporaryDirectory() as tempdir:
@@ -1032,19 +1060,22 @@ class LocaleRenderingTests(unittest.TestCase):
                    "🖥️ Host", "Port(s)", "Loopback", "Isolation", "Optional", "Domain (optional)",
                    "Mail (SMTP / IMAP)", "Mail (SMTP/IMAP/POP)", "Status", "Server", "OK", "SPF/DMARC",
                    "%(title)s · Album · glitter", "Album · glitter", "Audio", "Video", "Audit", "Host",
-                   "Normal", "Online", "Online:", "Slug", "Ticket", "glitter (global)", "Banner", "Catch-all"},
+                   "Normal", "Online", "Online:", "Slug", "Ticket", "glitter (global)", "Banner", "Catch-all",
+                   "Kim Gwanghwi · Glitter Gim"},
             "es": {"ISP:", "🖥️ Host", "SPF/DMARC", "Avatar", "Audio", "Host", "No", "Normal",
-                   "Slug", "Ticket", "Total", "glitter (global)", "Banner", "Error"},
+                   "Slug", "Ticket", "Total", "glitter (global)", "Banner", "Error",
+                   "Kim Gwanghwi · Glitter Gim"},
             "fr": {"Album", "Service", "Active", "🧩 Microservices", "Port(s)", "Public", "Isolation",
                    "Introduction", "Conclusion", "01 · Introduction", "Note", "Notes", "12 · Conclusion",
                    "OK", "SPF/DMARC", "Avatar", "Client", "Description", "%(title)s · Album · glitter",
                    "Album · glitter", "Audio", "Actions", "Albums", "Audit", "Normal", "Score", "Slug",
-                   "Source", "Ticket", "Total", "Zones", "glitter (global)", "Verdict"},
+                   "Source", "Ticket", "Total", "Zones", "glitter (global)", "Verdict",
+                   "Kim Gwanghwi · Glitter Gim"},
             "ja": {"ISP:", "SPF/DMARC"},
             "ko": {"ISP:", "SPF/DMARC"},
             "pt": {"Div.", "core_SVC", "🖥️ Host", "Loopback", "Status", "OK", "SPF/DMARC", "Avatar",
                    "Host", "Normal", "Online", "Online:", "Total", "glitter (global)", "Banner", "Catch-all",
-                   "Kakao Map"},
+                   "Kakao Map", "Kim Gwanghwi · Glitter Gim"},
             "ru": {"core_SVC", "Loopback", "OK", "SPF/DMARC", "Catch-all", "Kakao Map"},
             "zh-CN": {"SPF/DMARC"},
             "zh-TW": {"SPF/DMARC"},

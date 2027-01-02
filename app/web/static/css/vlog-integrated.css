@@ -1,0 +1,46 @@
+.vlog-page{width:min(100% - 2rem,var(--gkr-container-width));margin:0 auto;padding:var(--gkr-space-5) 0 var(--gkr-space-8);color:var(--gkr-color-text-strong)}
+.vlog-hero{isolation:isolate;position:relative;display:grid;place-items:center;overflow:hidden;min-height:clamp(22rem,48vw,36rem);border-radius:var(--gkr-radius-lg);background:var(--gkr-color-surface-panel);border:1px solid var(--gkr-border-color-default)}
+.vlog-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.vlog-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,12,20,.35),rgba(3,12,20,.76));z-index:-1}
+.vlog-hero-content{text-align:center;color:#fff;padding:clamp(1.25rem,4vw,3rem);width:100%;overflow-wrap:anywhere}
+.vlog-avatar{width:clamp(6rem,16vw,10rem);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:3px solid rgba(255,255,255,.8)}
+.vlog-hero h1{font-size:clamp(1.65rem,4vw,3rem);line-height:var(--gkr-line-height-tight);margin:var(--gkr-space-4) 0 var(--gkr-space-2);color:#fff}
+.vlog-hero p{font-size:var(--gkr-font-size-lg);line-height:var(--gkr-line-height-relaxed);margin:0 0 var(--gkr-space-5)}
+.vlog-actions,.vlog-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--gkr-space-2)}
+.vlog-hero .vlog-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:var(--gkr-space-2) var(--gkr-space-4);background:var(--gkr-color-surface-panel);color:var(--gkr-color-text-strong);border:1px solid var(--gkr-border-color-default);border-radius:var(--gkr-radius-pill);font-weight:600}
+.vlog-nav{padding:var(--gkr-space-4) 0}
+.vlog-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:var(--gkr-space-2) var(--gkr-space-4);border-radius:var(--gkr-radius-pill);color:var(--gkr-color-link);font-weight:600}
+.vlog-section{margin-top:clamp(1.5rem,4vw,3rem);scroll-margin-top:6rem}
+.vlog-section h2{text-align:center;font-size:clamp(1.3rem,2.5vw,1.75rem);margin:0 0 var(--gkr-space-4)}
+.vlog-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gkr-space-4)}
+.vlog-page .vlog-card{text-align:center;padding:clamp(1.25rem,3vw,2rem);background:var(--gkr-color-surface-panel);border:1px solid var(--gkr-border-color-default);box-shadow:var(--gkr-shadow-sm);border-radius:var(--gkr-radius-lg)}
+.vlog-card img{width:88px;height:auto;opacity:.7}
+.vlog-card h3{margin:var(--gkr-space-3) 0;color:var(--gkr-color-text-strong);font-size:var(--gkr-font-size-xl)}
+.vlog-card p{margin:0;color:var(--gkr-color-text-muted);line-height:var(--gkr-line-height-relaxed);overflow-wrap:anywhere}
+.vlog-page .vlog-contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gkr-space-3);max-width:760px;margin:auto;padding:var(--gkr-space-4);background:var(--gkr-color-surface-panel);border:1px solid var(--gkr-border-color-default);border-radius:var(--gkr-radius-lg);box-shadow:var(--gkr-shadow-sm)}
+.vlog-tab{display:grid;place-items:center;text-align:center;min-height:44px;padding:var(--gkr-space-2);border-radius:var(--gkr-radius-md);background:var(--gkr-color-surface-elevated);border:1px solid var(--gkr-border-color-default);cursor:pointer;font-weight:600;overflow-wrap:anywhere}
+.vlog-contact input:checked+.vlog-tab{background:var(--gkr-color-action-primary);color:var(--gkr-component-primary-text);border-color:var(--gkr-color-action-primary)}
+.vlog-contact input:focus-visible+.vlog-tab,.vlog-page a:focus-visible,.vlog-page button:focus-visible,.vlog-map button:focus-visible{outline:2px solid var(--gkr-color-link);outline-offset:3px}
+.vlog-contact-panel{grid-column:1/-1;min-width:0}
+.vlog-message,.vlog-manager{display:none}
+#ct_1:checked~.vlog-message,#ct_2:checked~.vlog-manager{display:block}
+.vlog-message form{display:grid;gap:var(--gkr-space-3);margin:0 0 var(--gkr-space-3)}
+.vlog-message textarea{width:100%;min-height:8rem;resize:vertical;padding:var(--gkr-space-3);font:inherit;color:var(--gkr-color-text-strong);background:var(--gkr-color-surface-base);border:1px solid var(--gkr-border-color-strong);border-radius:var(--gkr-radius-md)}
+.vlog-message textarea:focus{outline:2px solid var(--gkr-color-link);outline-offset:2px}
+.vlog-message .btn{min-height:44px}
+.vlog-manager dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:0;gap:0}
+.vlog-manager dt,.vlog-manager dd{padding:var(--gkr-space-3);margin:0;border-bottom:1px solid var(--gkr-border-color-default);overflow-wrap:anywhere}
+.vlog-manager dt{font-weight:600}
+.vlog-map-toolbar{display:flex;align-items:center;justify-content:space-between;padding:var(--gkr-space-3) var(--gkr-space-4);gap:var(--gkr-space-3);color:var(--gkr-color-text-strong)}
+.vlog-map{background:var(--gkr-color-surface-panel)}
+.vlog-map-status{margin:0;padding:var(--gkr-space-3);color:var(--gkr-color-text-muted)}
+.vlog-map-status[hidden],.vlog-notice[hidden]{display:none}
+.vlog-map #kakao-map{height:min(320px,45vh)}
+.vlog-notice{position:fixed;bottom:var(--gkr-space-4);left:var(--gkr-space-4);z-index:60;display:flex;gap:var(--gkr-space-3);align-items:flex-start;max-width:min(24rem,calc(100% - 2rem));padding:var(--gkr-space-4);border:1px solid var(--gkr-border-color-default);border-radius:var(--gkr-radius-md);background:var(--gkr-color-surface-panel);box-shadow:var(--gkr-shadow-md)}
+.vlog-notice p{margin:var(--gkr-space-1) 0 0;color:var(--gkr-color-text-muted)}
+.vlog-notice-error strong{color:var(--gkr-color-danger)}
+.vlog-notice button{background:none;border:0;color:inherit;cursor:pointer;font:inherit;min-width:32px;min-height:32px}
+@media(hover:hover) and (pointer:fine){.vlog-hero .vlog-action:hover,.vlog-nav a:hover{background:var(--gkr-color-action-primary);color:var(--gkr-component-primary-text)}}
+@media(max-width:760px){.vlog-page{width:min(100% - 1.25rem,var(--gkr-container-width));padding-top:var(--gkr-space-3)}.vlog-cards{grid-template-columns:1fr}.vlog-hero-content{padding:var(--gkr-space-5) var(--gkr-space-3)}}
+@media(max-width:420px){.vlog-actions{flex-direction:column;align-items:stretch}.vlog-manager dl{grid-template-columns:1fr}.vlog-manager dt{border-bottom:0;padding-bottom:0}}
+@media(prefers-reduced-motion:reduce){.vlog-page *,.vlog-map,.km-backdrop{transition:none;animation:none}}

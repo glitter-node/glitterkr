@@ -6,6 +6,7 @@ import asyncio
 import ipaddress
 import json
 import logging
+import os
 import re
 import secrets
 import socket
@@ -16,7 +17,7 @@ from typing import Any, Iterable, cast
 from urllib.parse import quote_plus, unquote, urlparse
 
 from fastapi import APIRouter, Depends, Form, HTTPException, Query, Request
-from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
@@ -39,7 +40,7 @@ from app.core.db import get_db
 from app.core.g7_signing import load_g7_signing_public_key
 from app.core.ip_lookup import lookup_ip
 from app.core.ip_resolver import get_client_ip
-from app.core.localization import LocalizedTemplates
+from app.core.localization import LOCALES, LocalizedTemplates, catalog, localized_context
 from app.core.mail_content import OPERATOR_LANGUAGE, mail_language, mail_subject
 from app.core.mailer import (
     guest_request_submitted_email_html,
@@ -57,7 +58,7 @@ from app.core.models import (
     WorkProject,
     WorkReviewResult,
 )
-from app.core.security.blocked import enforce_block
+from app.core.security.blocked import decide_media_block, enforce_block
 from app.core.security.rate_limit import public_post_rate_limit
 from app.core.settings import get_settings, settings
 
@@ -959,6 +960,66 @@ async def profile(
             "user": current_user,
         },
     )
+
+
+@router.get("/hwi/about/", response_class=HTMLResponse)
+async def hwi_about(request: Request):
+    canonical_url = "https://glitter.kr/hwi/about/"
+    selection, _ = localized_context(request, "hwi_about.html")
+    language = selection.language
+    description = catalog(language)["Hello. I’m known online as Glitter Gim, a developer and creator specializing in video content, web design, front-end development, and mobile publishing via Google Play. I live by the spirit of YOLO and enjoy documenting my daily life, travels, and ideas through videos, code, and photography. I run a personal vlog called “Glitter Gim”. You can find my personal video notes on glitter.kr and glitter.my, connect with me through the Kakao Story community, explore my open-source projects on GitHub, including the featured Carousel repository, and find apps on my Google Play developer page. On Instagram @glitter_gim, I share street photography rich in stories and urban atmosphere. My work brings creativity and technology together, from intuitive interfaces to visual narratives, capturing moments through pixels and perspective."]
+    alternate_urls = {
+        language: f"{canonical_url}?lang={language}"
+        for language in LOCALES
+    }
+    context = {
+        "request": request,
+        "page": "hwi_about",
+        "title": "About Kim Gwanghwi",
+        "canonical_url": canonical_url,
+        "alternate_urls": alternate_urls,
+        "person": {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "김광휘",
+            "alternateName": ["Glitter Gim", "글리터김"],
+            "gender": "Male",
+            "birthDate": "1961-03-20",
+            "nationality": {"@type": "Country", "name": "South Korea"},
+            "url": canonical_url,
+            "image": "https://glitter.kr/static/gimg/profile.png",
+            "alumniOf": {"@type": "CollegeOrUniversity", "name": "Chonnam National University", "url": "https://www.jnu.ac.kr/"},
+            "knowsLanguage": ["Korean", "English"],
+            "worksFor": {"@type": "Organization", "name": "광휘", "alternateName": "Glitter", "url": "https://glitter.kr"},
+            "sameAs": ["https://www.instagram.com/glitter_gim", "https://story.kakao.com/humanpc", "https://github.com/glitter-gim", "https://play.google.com/store/apps/dev?id=6029961215477919445"],
+            "description": description,
+            "jobTitle": "Frontend Developer / Vlogger / Google Developer",
+        },
+    }
+    return templates.TemplateResponse(request, "hwi_about.html", context)
+
+
+@router.get("/static/gimg/profile.png", include_in_schema=False)
+async def hwi_about_profile_image():
+    if os.getenv("GKR_SERVE_STATIC", "1").strip().lower() not in ("1", "true", "yes", "on"):
+        raise HTTPException(status_code=404)
+    image_path = f"{const.IMG_VDI}/profile.png"
+    if not os.path.isfile(image_path):
+        raise HTTPException(status_code=404)
+    return FileResponse(image_path, media_type="image/png", headers={"Cache-Control": "public, max-age=3600"})
+
+
+@router.api_route("/data/Media/Videos/Glitter/Glitter_Show.mp4", methods=["GET", "HEAD"], include_in_schema=False)
+async def hwi_about_talent_video(request: Request):
+    if os.getenv("GKR_SERVE_STATIC", "1").strip().lower() not in ("1", "true", "yes", "on"):
+        raise HTTPException(status_code=404)
+    decision = decide_media_block(scope=request.scope)
+    if decision.blocked:
+        return PlainTextResponse(decision.detail or "Not Found", status_code=decision.status_code)
+    video_path = f"{const.MDA_VDI}/Videos/Glitter/Glitter_Show.mp4"
+    if not os.path.isfile(video_path):
+        raise HTTPException(status_code=404)
+    return FileResponse(video_path, media_type="video/mp4")
 
 
 @router.get("/works", response_class=HTMLResponse)
